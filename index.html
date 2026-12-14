@@ -602,7 +602,8 @@
   .topbar .side-brand .ko{font-size:14.5px;}
   .topbar .side-brand .en{font-size:7.5px;letter-spacing:.2em;margin-top:2px;}
   .topbar .btn{padding:9px 13px;font-size:12.5px;border-radius:9px;}
-  .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+  /* 모바일 상단 메뉴: 6개 항목을 3×2 두 줄로 균등 정렬(마지막 1개만 떨어지지 않도록) */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
   .tabs a{
     display:block;text-align:center;padding:10px 2px;border-radius:8px;text-decoration:none;
     font-size:12px;font-weight:700;color:#94A3B8;background:rgba(255,255,255,.055);white-space:nowrap;
@@ -680,7 +681,7 @@
   .key p{margin:0;font-size:12px;color:var(--body);line-height:1.6;}
 
   /* ── 바로가기 타일 ── */
-  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px;}
+  .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;}
   .quick a{
     display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:12px;
     background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);
@@ -692,6 +693,11 @@
   .quick a b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;}
   .quick a div span{display:block;font-size:11px;font-weight:400;color:#64748B;line-height:1.4;}
   .quick a .ar{margin-left:auto;flex:0 0 auto;color:#CBD5E1;font-size:14px;font-weight:700;}
+  @media (min-width:1081px){
+    .quick a{position:relative;display:block;padding:13px 40px 13px 15px;}
+    .quick a .qk{display:block;margin-bottom:3px;}
+    .quick a .ar{position:absolute;right:14px;top:50%;transform:translateY(-50%);}
+  }
 
   /* ── 기본 정보 스트립 ── */
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:16px 0 0;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
@@ -772,6 +778,10 @@
   tbody td:first-child{border-left:0;}
   tbody tr:last-child td{border-bottom:0;}
   td.time{font-weight:700;color:var(--ink);white-space:nowrap;background:#FCFDFE;font-variant-numeric:tabular-nums;}
+  /* 모바일 GX 시간표: 왼쪽 시간 열 고정, 요일 열만 가로 스크롤 */
+  .gx-table th:first-child,
+  .gx-table td:first-child{position:sticky;left:0;z-index:2;background:#FCFDFE;box-shadow:6px 0 8px -8px rgba(15,23,42,.45);}
+  .gx-table thead th:first-child{background:var(--line-soft);z-index:3;}
   td .yo{color:#B45309;font-weight:800;}
   .table-note{margin:10px 0 0;font-size:11.5px;color:#64748B;}
 
@@ -900,6 +910,13 @@
   .tr-body{padding:16px 16px 15px;display:flex;flex-direction:column;flex:1 1 auto;}
   .tr-role{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
   .tr-name{margin:3px 0 0;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);}
+  /* 트레이너 이름 → 개인 명함(card.html) 링크 */
+  .tr-name a.tr-name-link{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px solid transparent;}
+  .tr-name a.tr-name-link:hover,.tr-name a.tr-name-link:focus-visible{color:var(--gold);border-bottom-color:#FCD34D;}
+  .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
+  .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
+  .tr-card-link{margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#B45309;text-decoration:none;}
+  .tr-card-link:hover,.tr-card-link:focus-visible{color:var(--gold);text-decoration:underline;}
   .tr-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
   .tr-tag{
     font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;
@@ -960,6 +977,7 @@
   @media (max-width:1080px){
     .key-grid{grid-template-columns:repeat(2,1fr);}
     .facts{grid-template-columns:repeat(2,1fr);}
+    .quick{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
   @media (max-width:1024px){
     .sidebar{display:none;}
@@ -983,7 +1001,13 @@
   }
   @media (max-width:680px){
     .key-grid{grid-template-columns:repeat(2,1fr);}
-    .quick{grid-template-columns:1fr;}
+    /* 바로가기 타일 2×2 균등 그리드 */
+    .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+    .quick a{padding:12px 11px;gap:6px;}
+    .quick a .qk{display:none;}
+    .quick a .ar{display:none;}
+    .quick a b{font-size:12.5px;}
+    .quick a div span{font-size:10.5px;}
     .facts{grid-template-columns:1fr;}
     .gallery{grid-template-columns:1fr;}
     .gallery .wide{grid-column:span 1;}
@@ -1071,8 +1095,13 @@
 
   <style id="sg-reviews-style">
     .sg-rev-head { margin-bottom: 18px; }
-    .sg-rev-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; }
+    /* 후기 필터: 목적·기간·트레이너 그룹을 라벨과 함께 한 줄씩, 마지막 버튼만 다음 줄로 떨어지지 않게 가로 스크롤 */
+    .sg-rev-group { position: relative; display: flex; align-items: flex-start; gap: 9px; margin-bottom: 8px; }
+    .sg-rev-group::after { content: ""; position: absolute; right: 0; top: 0; bottom: 2px; width: 26px; background: linear-gradient(90deg, rgba(248,250,252,0), #F8FAFC 72%); pointer-events: none; }
+    .sg-rev-group .sg-lb { flex: 0 0 auto; min-width: 44px; padding-top: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #94A3B8; }
+    .sg-rev-filters { display: flex; flex: 1 1 auto; flex-wrap: nowrap; gap: 6px; margin-bottom: 0; padding-bottom: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+    .sg-rev-filters::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
     .sg-fbtn.is-on { background: #0F172A; color: #fff; border-color: #0F172A; }
     .sg-rev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     @media (max-width: 768px) { .sg-rev-grid { grid-template-columns: 1fr; } }
@@ -1154,7 +1183,7 @@
   <nav class="side-nav" aria-label="사이드 메뉴">
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page"><span class="ic" aria-hidden="true">◆</span>센터소개<span class="n">01</span></a>
     <a href="#trainers" data-tab="trainers"><span class="ic" aria-hidden="true">✦</span>트레이너<span class="n">02</span></a>
-    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
+    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">◈</span>회원 후기<span class="n">03</span></a>
     <a href="#news" data-tab="news"><span class="ic" aria-hidden="true">★</span>가격표 · 새소식<span class="n">04</span></a>
     <a href="#faq" data-tab="faq"><span class="ic" aria-hidden="true">?</span>자주 묻는 질문<span class="n">05</span></a>
     <a href="#visit" data-tab="visit"><span class="ic" aria-hidden="true">◉</span>오시는 길<span class="n">06</span></a>
@@ -1189,7 +1218,7 @@
   <nav class="tabs" aria-label="메뉴">
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page">소개</a>
     <a href="#trainers" data-tab="trainers">트레이너</a>
-    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기</a>
+    <a href="#reviews" data-tab="reviews">회원 후기</a>
     <a href="#news" data-tab="news">가격·혜택</a>
     <a href="#faq" data-tab="faq">FAQ</a>
     <a href="#visit" data-tab="visit">오시는길</a>
@@ -1260,6 +1289,11 @@
         <a href="#news" data-tab="news">
           <span class="qk">PRICE</span>
           <div><b>12월 가격표</b><span>헬스 3개월 15만 · PT 8회+2개월 25만</span></div>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+        <a href="#reviews" data-tab="reviews">
+          <span class="qk">REVIEW</span>
+          <div><b>회원 후기</b><span>인증 후기 아카이브 · 트레이너별</span></div>
           <span class="ar" aria-hidden="true">→</span>
         </a>
         <a href="#visit" data-tab="visit">
@@ -1455,236 +1489,80 @@
 
       <div class="tr-grid">
         <article class="tr-card" id="tr-kai">
-          
           <div class="tr-body">
             <div class="tr-top">
               <span class="tr-role">트레이너</span>
-              <h3 class="tr-name">케이 트레이너</h3>
+              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc3k7n19" aria-label="케이 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_kai')">케이 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">다이어트·식단</span><span class="tr-tag">자세·자극점 피드백</span><span class="tr-tag">2024 WNGP 피지크 1위</span></div>
-            <p class="tr-purpose"><span>목적별 추천</span>다이어트 · 근력·바디프로필 · 체형교정</p>
-            <p class="tr-head">생활 패턴에 맞춘 식단과 디테일한 자세 지도</p>
-            <p class="tr-trend"><span class="lb">전문 분야·강점</span>다이어트·식단, 자세·자극점 피드백. 2024 WNGP 피지크 1위 경력과 캠프백 10·11기 1등 회원 후기가 연결되어 있어, 감량 목표 회원 상담이 많은 트레이너입니다.</p>
-            <p class="tr-quote">“Better Body, Better Life — Train Hard, Live Better”</p>
-            <ul class="tr-specs"><li>생활체육지도사 2급 · 퍼스널트레이닝 자격증</li><li>스포츠 마사지·CPR·TRX 교육 이수 · 다이어트 프로그램</li><li>2024 WNGP 평택 피지크 1위 · 2024 WNGP 시흥 피지크 오픈 2위</li><li>전 스퀘어짐 발산점 트레이너 · 현 스퀘어짐 양천향교점 트레이너</li></ul>
-                        <div class="tr-blog">
-              <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
-              <ul class="tr-blog-list">
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224212610008" target="_blank" rel="noopener noreferrer">서*원 회원 — 2개월에 체중 14.1kg·체지방 9.9kg 감량</a>
-                <span class="tr-blog-sum">약 2개월 만에 체중 70.4→56.3kg, 체지방 27.6→17.7kg. 식단 기록까지 함께 관리</span>
-                <span class="tr-blog-meta">2026.03.11 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224189554404" target="_blank" rel="noopener noreferrer">캠프백 11기 1등 배*정 회원 — 골격근 +2kg·체지방 7.1kg</a>
-                <span class="tr-blog-sum">100일 챌린지 1등(상금 100만원). 골격근 23.4→25.4kg, 체지방 18.4→11.3kg</span>
-                <span class="tr-blog-meta">2026.02.20 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224071038826" target="_blank" rel="noopener noreferrer">마*정 회원 — 1년 넘게 이어진 수업, 체지방 6.6kg</a>
-                <span class="tr-blog-sum">운동을 피하던 회원이 꾸준히 이어와 체중 70.2→61.7kg, 체지방 28.7→22.1kg</span>
-                <span class="tr-blog-meta">2025.11.10 · 네이버 블로그 후기 원문</span>
-              </li>
-              </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
-            </div>
-            
+            <p class="tr-sum">생활 패턴에 맞춘 식단과 디테일한 자세 지도</p>
+            <a class="tr-card-link" href="../card.html?slug=yc3k7n19" onclick="if(window.sgTC)sgTC('yc_kai')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="tr-sunny">
-          
           <div class="tr-body">
             <div class="tr-top">
               <span class="tr-role">트레이너</span>
-              <h3 class="tr-name">써니 트레이너</h3>
+              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc8s4m28" aria-label="써니 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_sunny')">써니 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">STOTT 필라테스</span><span class="tr-tag">필라테스·웨이트 병행</span><span class="tr-tag">여성 트레이너</span></div>
-            <p class="tr-purpose"><span>목적별 추천</span>필라테스·여성 전용</p>
-            <p class="tr-head">필라테스와 웨이트 트레이닝으로 더 건강하고, 더 아름답게</p>
-            <p class="tr-trend"><span class="lb">전문 분야·강점</span>STOTT 필라테스(매트·소도구·리포머·캐딜락·바렐·체어), 여성 회원 필라테스. 정식 필라테스 자격과 현 스튜디오 강사 경력을 함께 갖춘 여성 트레이너입니다.</p>
-            <p class="tr-quote">“더 건강한 당신을 위해 SUNNY가 함께합니다.”</p>
-            <ul class="tr-specs"><li>STOTT PILATES Certified Instructor</li><li>STOTT 매트·소도구·리포머·캐딜락·바렐·체어 Level 1</li><li>생활스포츠지도사 2급(보디빌딩) · FLEXION-FREE 워크숍 수료</li><li>현 스퀘어짐 양천향교점 트레이너 · 현 래빗 필라테스 스튜디오 강사</li></ul>
-            
-                        <div class="tr-blog">
-              <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>준비 중</em></p>
-              <p class="tr-blog-empty">아직 써니 트레이너의 개별 후기 글이 없습니다. 지점 공식 블로그의 회원 후기 모음에서 다른 트레이너 수업 후기를 확인하실 수 있습니다.</p>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55?categoryNo=21" target="_blank" rel="noopener noreferrer">지점 공식 블로그 회원 후기 보기 →</a>
-            </div>
-            
+            <p class="tr-sum">필라테스와 웨이트 트레이닝으로 더 건강하고, 더 아름답게</p>
+            <a class="tr-card-link" href="../card.html?slug=yc8s4m28" onclick="if(window.sgTC)sgTC('yc_sunny')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="tr-shint">
-          
           <div class="tr-body">
             <div class="tr-top">
               <span class="tr-role">트레이너</span>
-              <h3 class="tr-name">신트 트레이너</h3>
+              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc2t9r65" aria-label="신트 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_shint')">신트 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">피지크 1위 3회</span><span class="tr-tag">척추측만 슈로스 교육</span><span class="tr-tag">체형관리사 1급</span></div>
-            <p class="tr-purpose"><span>목적별 추천</span>재활·통증 · 체형교정 · 근력·바디프로필</p>
-            <p class="tr-head">대회로 검증된 피지크 — 체형과 근력의 기본부터 차근차근</p>
-            <p class="tr-trend"><span class="lb">전문 분야·강점</span>재활·체형교정(척추측만 슈로스)·근력. 피지크 대회 1위 경력과 체형관리사 1급 자격을 바탕으로 자세 교정 상담이 많은 트레이너입니다.</p>
-            <p class="tr-quote">“더 나은 오늘, 더 강한 당신을 위해 SHINT가 함께합니다.”</p>
-            <ul class="tr-specs"><li>동국대학교 사회체육학과 · 생활체육지도자 2급 · 퍼스널트레이닝 자격증</li><li>스포츠마사지 1급 · 운동지도사 1급 · 체형관리사 1급 · 척추측만 슈로스 교육 이수</li><li>유아체육·노인체육지도사 자격증</li><li>2018 피트니스스타 수원 피지크 1위 · 2019 피트니스스타 구리 피지크 1위 · 2020 PCA 세종 피지크 1위 · PCA KOREA PRO 카드 획득</li></ul>
-            
-                        <div class="tr-blog">
-              <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
-              <ul class="tr-blog-list">
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224448082329" target="_blank" rel="noopener noreferrer">실제 회원 후기 — 통증 잡고 체지방만 4.7kg 감량</a>
-                <span class="tr-blog-sum">무릎·허리 통증 없이 진행. 체지방률 26.0→19.5%, 근손실 0g</span>
-                <span class="tr-blog-meta">2026.10.20 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224239475771" target="_blank" rel="noopener noreferrer">심** 회원 — 3개월에 체지방률 30.6→23.3%</a>
-                <span class="tr-blog-sum">직장인 34세. 내장지방 7→5단계, 골격근은 0.1kg만 감소</span>
-                <span class="tr-blog-meta">2026.04.03 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224140809738" target="_blank" rel="noopener noreferrer">건강검진 경고에서 '갓생'으로 — 5개월 8.2kg</a>
-                <span class="tr-blog-sum">내장지방 레벨 9→5. 근손실 1.1kg로 최소화한 시기별 관리 후기</span>
-                <span class="tr-blog-meta">2026.01.09 · 네이버 블로그 후기 원문</span>
-              </li>
-              </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
-            </div>
-            
+            <p class="tr-sum">대회로 검증된 피지크 — 체형과 근력의 기본부터 차근차근</p>
+            <a class="tr-card-link" href="../card.html?slug=yc2t9r65" onclick="if(window.sgTC)sgTC('yc_shint')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="tr-jina">
-          
           <div class="tr-body">
             <div class="tr-top">
               <span class="tr-role">트레이너</span>
-              <h3 class="tr-name">지나 트레이너</h3>
+              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc6j1p83" aria-label="지나 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_jina')">지나 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">여성 생리주기 트레이닝</span><span class="tr-tag">IPF 파워리프팅</span><span class="tr-tag">필라테스·근막 케어</span></div>
-            <p class="tr-purpose"><span>목적별 추천</span>필라테스·여성 전용</p>
-            <p class="tr-head">더 건강하고, 더 아름다운 몸과 마음을 위해</p>
-            <p class="tr-trend"><span class="lb">전문 분야·강점</span>생리주기 트레이닝·시니어·파워리프팅. 여성·시니어 회원의 컨디션에 맞춘 프로그램을 구성하는 여성 트레이너입니다.</p>
-            <p class="tr-quote">“지금보다 더 건강한 당신을 위해 JINA가 함께합니다.”</p>
-            <ul class="tr-specs"><li>2020 FISAF KOREA(피사프코리아) · 생활체육지도사 2급</li><li>SFG Lv.1/FS(플렉시블 스틸) 관절 가동성·근육유연성 지도자 · IPF KOREA 1급 파워리프팅 지도자</li><li>SFG Lv.2/KWTA 생리주기 트레이닝 수료 · 시니어 인지·신체 트레이닝 전문가 양성과정 · CES KOREA 수료</li><li>콩고 R&D·X콩고휘트니스 노량진 · W콩고 휘트니스 · 피트니스 2.0 발산 · 플랜비 합정 · 짐박스 상암DMC·가양·홍대 경력</li></ul>
-            
-                        <div class="tr-blog">
-              <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>준비 중</em></p>
-              <p class="tr-blog-empty">아직 지나 트레이너의 개별 후기 글이 없습니다. 지점 공식 블로그의 회원 후기 모음에서 다른 트레이너 수업 후기를 확인하실 수 있습니다.</p>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55?categoryNo=21" target="_blank" rel="noopener noreferrer">지점 공식 블로그 회원 후기 보기 →</a>
-            </div>
-            
+            <p class="tr-sum">더 건강하고, 더 아름다운 몸과 마음을 위해</p>
+            <a class="tr-card-link" href="../card.html?slug=yc6j1p83" onclick="if(window.sgTC)sgTC('yc_jina')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="tr-yohan">
-          
           <div class="tr-body">
             <div class="tr-top">
               <span class="tr-role">트레이너</span>
-              <h3 class="tr-name">요한 트레이너</h3>
+              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc5y7w41" aria-label="요한 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yohan')">요한 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">TRX 트레이닝</span><span class="tr-tag">다이어트 프로그램</span><span class="tr-tag">스포츠마사지 2급</span></div>
-            <p class="tr-purpose"><span>목적별 추천</span>다이어트 · 근력·바디프로필</p>
-            <p class="tr-head">기본기 중심의 근력과 다이어트, TRX까지</p>
-            <p class="tr-trend"><span class="lb">전문 분야·강점</span>다이어트·TRX·스포츠마사지. 출장과 야근이 잦은 회원의 생활 패턴에 맞춘 식단·운동 병행 상담 사례가 공식 블로그에 있습니다.</p>
-            <p class="tr-quote">“더 나은 오늘, 더 강한 당신을 위해 JOHAN이 함께합니다.”</p>
-            <ul class="tr-specs"><li>생활체육지도사 2급 · CPR(심폐소생술)</li><li>다이어트 프로그램 · TRX 트레이닝 교육 이수</li><li>스포츠 마사지 2급</li><li>전 스퀘어짐 증산점 트레이너 · 현 스퀘어짐 양천향교점 트레이너</li></ul>
-            
-                        <div class="tr-blog">
-              <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
-              <ul class="tr-blog-list">
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224367945126" target="_blank" rel="noopener noreferrer">이*현 회원 — 3주에 골격근 +1.9kg·체지방 −3.4kg</a>
-                <span class="tr-blog-sum">운동을 싫어하던 9to6 직장인. 거울 보며 자세를 잡아준 수업 후기</span>
-                <span class="tr-blog-meta">2026.08.04 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224312913593" target="_blank" rel="noopener noreferrer">이*진 회원 — 출장·야근 잦은 직장인의 다이어트</a>
-                <span class="tr-blog-sum">생활 패턴에 맞춘 운동·식단으로 체지방 23.5→19.2kg 감량</span>
-                <span class="tr-blog-meta">2026.06.11 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224281773382" target="_blank" rel="noopener noreferrer">이*수 회원 — 승무원, 불규칙 스케줄에도 체력 개선</a>
-                <span class="tr-blog-sum">골격근 21.1→22.2kg, 체지방 20.5→19.4kg. 장시간 비행 후 피로가 줄었다는 후기</span>
-                <span class="tr-blog-meta">2026.05.11 · 네이버 블로그 후기 원문</span>
-              </li>
-              </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
-            </div>
-            
+            <p class="tr-sum">기본기 중심의 근력과 다이어트, TRX까지</p>
+            <a class="tr-card-link" href="../card.html?slug=yc5y7w41" onclick="if(window.sgTC)sgTC('yc_yohan')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="tr-ung">
-          
           <div class="tr-body">
             <div class="tr-top">
               <span class="tr-role">트레이너</span>
-              <h3 class="tr-name">웅 트레이너</h3>
+              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc9u3b54" aria-label="웅 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_ung')">웅 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">재활교육 이수</span><span class="tr-tag">다이어트프로그램 3급</span><span class="tr-tag">CPR 교육</span></div>
-            <p class="tr-purpose"><span>목적별 추천</span>재활·통증 · 체형교정 · 다이어트 · 근력·바디프로필</p>
-            <p class="tr-head">재활 교육을 이수한 트레이너의 안전한 지도</p>
-            <p class="tr-trend"><span class="lb">전문 분야·강점</span>다이어트·재활. 50대 회원이 6개월에 체지방 14.2kg을 줄인 사례가 공식 블로그에 정리되어 있어 중장년 감량 상담이 많은 트레이너입니다.</p>
-            <p class="tr-quote">“더 나은 오늘, 더 강한 당신을 위해 WOONG이 함께합니다.”</p>
-            <ul class="tr-specs"><li>생활체육지도사 2급 · 다이어트프로그램 3급</li><li>TEX 교육 수료 · 스포츠 마사지 교육 수료</li><li>CPR 교육 수료 · 재활교육 이수</li><li>전 스퀘어짐 발산점 트레이너 · 현 스퀘어짐 양천향교점 트레이너</li></ul>
-            
-                        <div class="tr-blog">
-              <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
-              <ul class="tr-blog-list">
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224513364480" target="_blank" rel="noopener noreferrer">51세 한*경 회원 — 6개월에 체지방 14.2kg 감량</a>
-                <span class="tr-blog-sum">체중 82.3→66.2kg, 체지방 40.1→25.9kg, 내장지방 21→14, 인바디 점수 53→65</span>
-                <span class="tr-blog-meta">2026.12.12 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224457803567" target="_blank" rel="noopener noreferrer">모티피지오 3D 체형분석 사례 — 웅 트레이너 회원</a>
-                <span class="tr-blog-sum">요추 전만 50°·라운드숄더 17°·흉추 후만 45° 확인, 코어·고관절 중심으로 운동 설계</span>
-                <span class="tr-blog-meta">2026.10.29 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224102334478" target="_blank" rel="noopener noreferrer">정*수 회원 — 체지방 13.6kg 감량 후 바디프로필</a>
-                <span class="tr-blog-sum">체중 107→92.1kg, 체지방 22.7→9.1kg. 캠프백 3등과 바프를 함께</span>
-                <span class="tr-blog-meta">2025.12.08 · 네이버 블로그 후기 원문</span>
-              </li>
-              </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
-            </div>
-            
+            <p class="tr-sum">재활 교육을 이수한 트레이너의 안전한 지도</p>
+            <a class="tr-card-link" href="../card.html?slug=yc9u3b54" onclick="if(window.sgTC)sgTC('yc_ung')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
         <article class="tr-card" id="tr-yoon">
-          
           <div class="tr-body">
             <div class="tr-top">
               <span class="tr-role">트레이너</span>
-              <h3 class="tr-name">윤 트레이너</h3>
+              <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc4n8k72" aria-label="윤 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yoon')">윤 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">복싱 지도 5년</span><span class="tr-tag">생활체육지도사 2급(복싱·보디빌딩)</span><span class="tr-tag">요추·골반 통증 조절</span></div>
-            <p class="tr-purpose"><span>목적별 추천</span>재활·통증 · 체형교정</p>
-            <p class="tr-head">복싱 선수 출신 — 체력과 통증 조절을 함께 잡는 수업</p>
-            <p class="tr-trend"><span class="lb">전문 분야·강점</span>재활(요추·골반 통증조절)·복싱·체력. 전 아마추어·프로 복싱선수 출신으로 복싱 지도 5년 경력을 갖고 있습니다.</p>
-            <p class="tr-quote">“더 나은 오늘, 더 강한 당신을 위해 YUN이 함께합니다.”</p>
-            <ul class="tr-specs"><li>코민대 체육학사 · 생활체육지도사 2급(복싱) · 생활체육지도사 2급(보디빌딩)</li><li>스포츠 영양학·스포츠 테이핑 수료 · PT INFORM WI&PA 수료</li><li>운동손상 기능촉진·상지트레이닝 수료 · SQUAT·DEADLIFT·BENCH 트레이닝 수료 · 요추·골반 통증조절·교정 수료</li><li>전 아마추어·프로 복싱선수 · 복싱 지도 5년 · 전 H-GYM·MOVE GYM 트레이너</li></ul>
-            
-                        <div class="tr-blog">
-              <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
-              <ul class="tr-blog-list">
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224182755506" target="_blank" rel="noopener noreferrer">이*숙 회원 — 척추분리증, 골반·다리 안정성 교정</a>
-                <span class="tr-blog-sum">보수볼·한발 운동·스쿼트로 골반과 다리 안정성을 만든 재활형 수업</span>
-                <span class="tr-blog-meta">2026.02.13 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/224095517878" target="_blank" rel="noopener noreferrer">신*정 회원 — 40대 n차 다이어터, 체지방 10kg</a>
-                <span class="tr-blog-sum">3개월에 골격근 25.5→26.9kg, 체지방 34.4→24.4kg. 관절 불편은 수기 케어</span>
-                <span class="tr-blog-meta">2025.12.02 · 네이버 블로그 후기 원문</span>
-              </li>
-              <li>
-                <a href="https://blog.naver.com/squaregym55/223863130814" target="_blank" rel="noopener noreferrer">김*진 회원 — 쌍둥이 출산 후 복직 D-60</a>
-                <span class="tr-blog-sum">체지방 21.3→14.0kg. 자세·통증 교정과 러닝 자세까지 관리</span>
-                <span class="tr-blog-meta">2025.05.12 · 네이버 블로그 후기 원문</span>
-              </li>
-              </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
-            </div>
-            
+            <p class="tr-sum">복싱 선수 출신 — 체력과 통증 조절을 함께 잡는 수업</p>
+            <a class="tr-card-link" href="../card.html?slug=yc4n8k72" onclick="if(window.sgTC)sgTC('yc_yoon')">개인 명함 · 사진·경력·예약 <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
       </div>
@@ -1703,9 +1581,9 @@
         <h2 class="sec" id="reviews-title">자체 회원 후기 아카이브</h2>
         <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 양천향교점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
       </div>
-      <div id="sg-cat-filters" class="sg-rev-filters"></div>
-      <div id="sg-type-filters" class="sg-rev-filters"></div>
-      <div id="sg-trainer-filters" class="sg-rev-filters"></div>
+      <div class="sg-rev-group"><span class="sg-lb">목적</span><div id="sg-cat-filters" class="sg-rev-filters"></div></div>
+      <div class="sg-rev-group"><span class="sg-lb">기간</span><div id="sg-type-filters" class="sg-rev-filters"></div></div>
+      <div class="sg-rev-group"><span class="sg-lb">트레이너</span><div id="sg-trainer-filters" class="sg-rev-filters"></div></div>
       <div id="sg-review-grid" class="sg-rev-grid"></div>
     </section>
     
@@ -1839,7 +1717,7 @@
         <h3>2027년 1월 요가 GX 개설 예상 시간표</h3>
         <p class="cap">2027년 1월 2일 정식 오픈 기준 예상표입니다. ‘신설 가능’ 타임은 희망 요일·시간을 접수받아 수요 조사 후 개설합니다.</p>
         <div class="table-wrap">
-          <table>
+          <table class="gx-table">
             <caption class="sr-only">스퀘어짐 양천향교점 2027년 1월 요가 GX 개설 예상 시간표</caption>
             <thead>
               <tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th></tr>
@@ -1866,7 +1744,7 @@
       <div class="phead">
         <span class="eyebrow">FAQ</span>
         <h2 class="sec" id="faq-title">자주 묻는 질문 (FAQ)</h2>
-        <p class="sec-sub">가격·주차·거리·요가·트레이너·혼잡도까지, 방문과 등록 전에 가장 많이 물어보시는 핵심 질문 18가지입니다. 답변까지 모두 펼쳐 한눈에 확인하실 수 있습니다. 더 자세한 질문과 답변은 llms.txt에 정리해 두었습니다.</p>
+        <p class="sec-sub">가격·주차·거리·요가·트레이너·혼잡도까지, 방문과 등록 전에 가장 많이 물어보시는 핵심 질문 18가지입니다. 답변까지 모두 펼쳐 한눈에 확인하실 수 있습니다.</p>
       </div>
 
       <div class="faq-list">
@@ -2055,7 +1933,7 @@
 
 <script>
 (function () {
-  var menus = ["intro", "trainers", "news", "faq", "visit"];
+  var menus = ["intro", "trainers", "reviews", "news", "faq", "visit"];
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.side-nav a[data-tab], .tabs a[data-tab]'));
   var sections = menus.map(function (id) { return document.getElementById(id); }).filter(Boolean);
 
@@ -2237,6 +2115,10 @@
         document.getElementById("sg-media-modal").classList.remove("is-open");
       };
 
+      window.sgTC = function(tid) {
+        if (window.sgTrack) window.sgTrack("click_trainer_card", { branch_code: BRANCH, trainer_id: tid });
+      };
+
       window.sgOpenCard = function(tid) {
         var tr = (cfg.FALLBACK_TRAINERS || []).find(function(x){ return x.trainer_id === tid; });
         if (!tr) return;
@@ -2294,7 +2176,7 @@
 
         var grid = document.getElementById("sg-review-grid");
         if (!list.length) {
-          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px 16px;border:1px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:13px;">실제 회원 동의 후기가 등록되면 이 영역에 순차 누적됩니다.</div>';
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px 16px;border:1px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:13px;">해당 조건에 맞는 후기가 아직 없습니다. 다른 필터를 선택해 보세요.</div>';
           return;
         }
         grid.innerHTML = list.map(function(r){
