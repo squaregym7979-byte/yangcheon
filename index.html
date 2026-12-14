@@ -889,24 +889,6 @@
     background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
-  .tr-photo-btn{
-    position:relative;display:block;width:100%;padding:0;margin:0;border:0;
-    background:#111827;cursor:pointer;overflow:hidden;text-align:left;
-  }
-  .tr-photo-btn img{
-    display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top;
-    transition:transform .28s ease;
-  }
-  .tr-photo-btn:hover img{transform:scale(1.03);}
-  .tr-zoom-pill{
-    position:absolute;right:10px;bottom:10px;
-    background:rgba(11,18,32,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-    color:#FDE68A;border:1px solid rgba(251,191,36,.4);
-    font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;
-  }
-  .tr-photo-placeholder{
-    aspect-ratio:4/5;display:grid;place-items:center;color:#94A3B8;font-weight:800;font-size:15px;
-  }
   .tr-body{padding:16px 16px 15px;display:flex;flex-direction:column;flex:1 1 auto;}
   .tr-role{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);}
   .tr-name{margin:3px 0 0;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);}
@@ -922,24 +904,6 @@
     font-size:11px;font-weight:700;color:#92400E;background:#FEF3C7;
     border:1px solid #FDE68A;padding:3px 8px;border-radius:6px;line-height:1.3;
   }
-  .tr-head{margin:10px 0 6px;font-size:13.2px;font-weight:800;color:#1E293B;line-height:1.45;}
-  .tr-quote{margin:0 0 10px;font-size:12px;color:#64748B;line-height:1.6;}
-  .tr-trend{margin:0 0 10px;padding:8px 10px;border-radius:8px;background:#F1F5F9;border-left:3px solid #2563EB;font-size:12.2px;color:#334155;line-height:1.62;}
-  .tr-trend b{color:#1E293B;}
-  .tr-trend .lb{display:inline-block;font-weight:800;color:#2563EB;margin-right:4px;}
-  .tr-specs{margin:0 0 12px;padding-left:15px;flex:1 1 auto;}
-  .tr-specs li{font-size:12px;color:#334155;line-height:1.58;margin:3px 0;}
-  .tr-rev{
-    margin:0 0 12px;padding:9px 11px;border-radius:9px;
-    background:#F8FAFC;border-left:3px solid var(--gold);
-    font-size:11.5px;color:#334155;line-height:1.55;
-  }
-  .tr-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:7px;margin-top:auto;}
-  .tr-actions .btn{padding:10px 8px;font-size:12px;border-radius:9px;width:100%;}
-  .btn-poster-open{
-    background:#F1F5F9;color:#1E293B;border:1px solid #CBD5E1;cursor:pointer;font-family:inherit;
-  }
-  .btn-poster-open:hover{background:#E2E8F0;}
 
   .poster-modal{
     position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;
@@ -1039,27 +1003,11 @@
     .panel{display:block !important;}
   }
 
-  /* ── 양천향교점: 트레이너 카드 사진(공식 프로필 카드 4:3) ── */
-  .tr-photo-btn img{aspect-ratio:4/3;object-position:center center;}
+  /* ── 양천향교점: 트레이너 카드 본문 ── */
   .tr-body .tr-top{display:flex;flex-direction:column;gap:2px;}
   .tr-role{letter-spacing:.12em;}
   .park-st .st-time small{font-size:11px;font-weight:600;color:#CBD5E1;}
   .yoga-note{margin:10px 0 0;font-size:11.5px;color:#64748B;}
-  /* ── 양천향교점: 트레이너별 네이버 블로그 회원 후기(카드 내 바로 노출) ── */
-  .tr-blog{margin:2px 0 12px;padding:10px 11px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0;}
-  .tr-blog-h{display:flex;align-items:center;gap:5px;margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#166534;}
-  .tr-blog-h .n{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:3px;background:#03C75A;color:#fff;font-size:9px;font-weight:900;line-height:1;letter-spacing:0;}
-  .tr-blog-h em{margin-left:auto;font-style:normal;font-size:9.5px;font-weight:700;color:#4D7C5F;}
-  .tr-blog-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
-  .tr-blog-list li{margin:0;padding:0 0 8px;border-bottom:1px dashed #BBF7D0;}
-  .tr-blog-list li:last-child{padding-bottom:0;border-bottom:0;}
-  .tr-blog-list a{display:block;font-size:12px;font-weight:800;color:#0F172A;line-height:1.42;text-decoration:none;}
-  .tr-blog-list a:hover{color:#15803D;text-decoration:underline;}
-  .tr-blog-sum{display:block;margin-top:3px;font-size:11px;color:#475569;line-height:1.5;}
-  .tr-blog-meta{display:block;margin-top:3px;font-size:10px;font-weight:700;color:#94A3B8;}
-  .tr-blog-empty{margin:0 0 8px;font-size:11px;color:#475569;line-height:1.55;}
-  .tr-blog-all{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;color:#15803D;text-decoration:none;}
-  .tr-blog-all:hover{text-decoration:underline;}
   /* ── 양천향교점: 목적별 추천 표시·목적별 트레이너 찾기 ── */
   .tr-purpose{margin:9px 0 10px;font-size:11.5px;font-weight:800;color:#1D4ED8;line-height:1.45;}
   .tr-purpose span{display:inline-block;margin-right:5px;padding:1px 6px;border-radius:5px;background:#DBEAFE;color:#1D4ED8;font-size:9.5px;font-weight:800;letter-spacing:.03em;}
@@ -1095,18 +1043,25 @@
 
   <style id="sg-reviews-style">
     .sg-rev-head { margin-bottom: 18px; }
-    /* 후기 필터: 목적·기간·트레이너 그룹을 라벨과 함께 한 줄씩, 마지막 버튼만 다음 줄로 떨어지지 않게 가로 스크롤 */
-    .sg-rev-group { position: relative; display: flex; align-items: flex-start; gap: 9px; margin-bottom: 8px; }
-    .sg-rev-group::after { content: ""; position: absolute; right: 0; top: 0; bottom: 2px; width: 26px; background: linear-gradient(90deg, rgba(248,250,252,0), #F8FAFC 72%); pointer-events: none; }
-    .sg-rev-group .sg-lb { flex: 0 0 auto; min-width: 44px; padding-top: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #94A3B8; }
-    .sg-rev-filters { display: flex; flex: 1 1 auto; flex-wrap: nowrap; gap: 6px; margin-bottom: 0; padding-bottom: 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
-    .sg-rev-filters::-webkit-scrollbar { display: none; width: 0; height: 0; }
-    /* 데스크톱: 마우스로도 마지막 필터 버튼까지 닿도록 얇은 스크롤바 노출 */
-    @media (min-width: 1025px) {
-      .sg-rev-filters { scrollbar-width: thin; scrollbar-color: #CBD5E1 transparent; }
-      .sg-rev-filters::-webkit-scrollbar { display: block; height: 6px; }
-      .sg-rev-filters::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-      .sg-rev-filters::-webkit-scrollbar-track { background: transparent; }
+    /* 후기 필터: 목적·기간·트레이너 선택 박스(select) 3개를 라벨과 함께 한 줄에 배치 (320px에서도 가로 넘침 없음) */
+    .sg-rev-filters { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .sg-fld { display: flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; }
+    .sg-fld .sg-lb { flex: 0 0 auto; font-size: 10px; font-weight: 800; letter-spacing: .02em; color: #94A3B8; white-space: nowrap; }
+    .sg-sel {
+      flex: 1 1 auto; min-width: 0; width: 100%;
+      padding: 7px 18px 7px 8px; border: 1px solid #CBD5E1; border-radius: 9px; background-color: #fff;
+      font-family: inherit; font-size: 11.5px; font-weight: 700; color: #334155; line-height: 1.25;
+      text-overflow: ellipsis; cursor: pointer;
+      -webkit-appearance: none; -moz-appearance: none; appearance: none;
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2364748B' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 6px center; background-size: 9px 5px;
+    }
+    .sg-sel:focus-visible { outline: 2px solid #0F172A; outline-offset: 1px; }
+    @media (max-width: 359px) {
+      .sg-rev-filters { gap: 4px; }
+      .sg-fld { gap: 3px; }
+      .sg-fld .sg-lb { font-size: 9px; letter-spacing: 0; }
+      .sg-sel { padding: 6px 14px 6px 6px; font-size: 11px; background-position: right 4px center; background-size: 8px 5px; }
     }
     .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
     .sg-fbtn.is-on { background: #0F172A; color: #fff; border-color: #0F172A; }
@@ -1588,9 +1543,35 @@
         <h2 class="sec" id="reviews-title">자체 회원 후기 아카이브</h2>
         <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 양천향교점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
       </div>
-      <div class="sg-rev-group"><span class="sg-lb">목적</span><div id="sg-cat-filters" class="sg-rev-filters"></div></div>
-      <div class="sg-rev-group"><span class="sg-lb">기간</span><div id="sg-type-filters" class="sg-rev-filters"></div></div>
-      <div class="sg-rev-group"><span class="sg-lb">트레이너</span><div id="sg-trainer-filters" class="sg-rev-filters"></div></div>
+      <div class="sg-rev-filters">
+        <label class="sg-fld"><span class="sg-lb">목적</span>
+          <select id="sg-cat-filter" class="sg-sel" aria-label="후기 목적 필터">
+            <option value="전체">전체</option>
+            <option value="다이어트">다이어트</option>
+            <option value="바디 밸런스(체형 교정)">바디 밸런스(체형 교정)</option>
+            <option value="통증·재활 케어">통증·재활 케어</option>
+          </select>
+        </label>
+        <label class="sg-fld"><span class="sg-lb">기간</span>
+          <select id="sg-type-filter" class="sg-sel" aria-label="후기 기간 필터">
+            <option value="전체">전체 기간</option>
+            <option value="스타터 PT (1~2개월)">스타터 PT (1~2개월)</option>
+            <option value="6개월 이상 장기 PT">6개월 이상 장기 PT</option>
+          </select>
+        </label>
+        <label class="sg-fld"><span class="sg-lb">트레이너</span>
+          <select id="sg-trainer-filter" class="sg-sel" aria-label="후기 트레이너 필터">
+            <option value="all">트레이너 전체</option>
+            <option value="yc_kai">케이 트레이너</option>
+            <option value="yc_sunny">써니 트레이너</option>
+            <option value="yc_shint">신트 트레이너</option>
+            <option value="yc_jina">지나 트레이너</option>
+            <option value="yc_yohan">요한 트레이너</option>
+            <option value="yc_ung">웅 트레이너</option>
+            <option value="yc_yoon">윤 트레이너</option>
+          </select>
+        </label>
+      </div>
       <div id="sg-review-grid" class="sg-rev-grid"></div>
     </section>
     
@@ -2156,24 +2137,17 @@
         document.getElementById("sg-media-modal").classList.add("is-open");
       };
 
+      // 필터 상태는 아래 select 3개의 현재 값에서 읽습니다. (값은 기존 필터 버튼과 동일)
+      function readFilters() {
+        var selCat = document.getElementById("sg-cat-filter");
+        var selType = document.getElementById("sg-type-filter");
+        var selTr = document.getElementById("sg-trainer-filter");
+        if (selCat) fCat = selCat.value;
+        if (selType) fType = selType.value;
+        if (selTr) fTr = selTr.value;
+      }
+
       function renderReviews() {
-        var cats = ["전체", "다이어트", "바디 밸런스(체형 교정)", "통증·재활 케어"];
-        document.getElementById("sg-cat-filters").innerHTML = cats.map(function(c){
-          return '<button type="button" onclick="sgSetCat(\'' + c + '\')" class="sg-fbtn ' + (fCat === c ? 'is-on' : '') + '">' + c + '</button>';
-        }).join("");
-
-        var types = ["전체", "스타터 PT (1~2개월)", "6개월 이상 장기 PT"];
-        document.getElementById("sg-type-filters").innerHTML = types.map(function(tp){
-          return '<button type="button" onclick="sgSetType(\'' + tp + '\')" class="sg-fbtn ' + (fType === tp ? 'is-on' : '') + '">' + (tp === "전체" ? "전체 기간" : tp) + '</button>';
-        }).join("");
-
-        var bTrainers = (cfg.FALLBACK_TRAINERS || []).filter(function(t){ return t.branch_code === BRANCH && t.is_active !== false; });
-        document.getElementById("sg-trainer-filters").innerHTML =
-          '<button type="button" onclick="sgSetTr(\'all\')" class="sg-fbtn ' + (fTr === 'all' ? 'is-on' : '') + '">트레이너 전체</button>' +
-          bTrainers.map(function(t){
-            return '<button type="button" onclick="sgSetTr(\'' + t.trainer_id + '\')" class="sg-fbtn ' + (fTr === t.trainer_id ? 'is-on' : '') + '">' + t.name_title + '</button>';
-          }).join("");
-
         var list = allReviews.filter(function(r){
           if (fCat !== "전체" && r.category !== fCat) return false;
           if (fType !== "전체" && r.member_type !== fType) return false;
@@ -2211,9 +2185,10 @@
         }).join("");
       }
 
-      window.sgSetCat = function(c) { fCat = c; renderReviews(); };
-      window.sgSetType = function(tp) { fType = tp; renderReviews(); };
-      window.sgSetTr = function(id) { fTr = id; renderReviews(); };
+      ["sg-cat-filter", "sg-type-filter", "sg-trainer-filter"].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("change", function(){ readFilters(); renderReviews(); });
+      });
 
       if (cfg.API_URL) {
         fetch(cfg.API_URL + "?branch=" + encodeURIComponent(BRANCH))
