@@ -829,7 +829,7 @@
     .park-stations{grid-template-columns:1fr;}
     .park-banner{padding:18px 16px;}
   }
-  .visit-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:14px;align-items:start;}
+  .visit-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start;}
   .info-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:6px 20px;box-shadow:var(--shadow);}
   .info-row{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);}
   .info-row:last-child{border-bottom:0;}
@@ -866,22 +866,24 @@
     box-shadow:0 10px 22px -14px rgba(221,42,123,.75);
   }
   .btn-insta:hover{filter:brightness(1.06);}
-  .brand-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;}
+  /* 공식 채널 바로가기: 모바일 2×2 / PC 1행 — 어두운 투명 배경 + 얇은 테두리 */
+  .brand-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px;}
   .brand-btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:10px 16px;border-radius:10px;font-size:13px;font-weight:800;
-    text-decoration:none;line-height:1.2;border:1px solid transparent;
-    transition:transform .15s,filter .15s,background .15s;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    padding:12px 10px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.2;
+    text-decoration:none;color:#F8FAFC;background:rgba(15,23,42,.62);
+    border:1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:transform .15s,background .15s,border-color .15s;
   }
+  .brand-btn:hover{background:rgba(15,23,42,.86);border-color:rgba(255,255,255,.45);}
   .brand-btn:active{transform:translateY(1px);}
-  .brand-btn.naver{background:#03C75A;color:#fff;}
-  .brand-btn.naver:hover{background:#02b351;}
-  .brand-btn.naver-outline{background:#F0FDF4;color:#028A3E;border-color:#86EFAC;}
-  .brand-btn.naver-outline:hover{background:#DCFCE7;}
-  .brand-btn.kakao{background:#FEE500;color:#191919;}
-  .brand-btn.kakao:hover{background:#F5DC00;}
-  .brand-btn.insta{background:linear-gradient(135deg,#F58529 0%,#DD2A7B 52%,#8134AF 100%);color:#fff;}
-  .brand-btn.insta:hover{filter:brightness(1.07);}
+  .brand-btn .b-ic{flex:0 0 auto;width:15px;height:15px;}
+  .brand-btn.naver .b-ic,.brand-btn.naver-outline .b-ic{color:#03C75A;}
+  .brand-btn.insta .b-ic{color:#F472B6;}
+  .brand-btn.maps .b-ic{color:#EA4335;}
+  @media (max-width:1024px){ .brand-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;} }
+  @media (max-width:360px){ .brand-btn{font-size:11.5px;padding:11px 8px;gap:5px;} }
 
   /* ── 전문 트레이너 프로필 카드 & 원본 포스터 라이트박스 팝업 ── */
   .tr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
@@ -1141,6 +1143,68 @@
     .btn-insta .b-ic { color: #E4405F !important; }
   </style>
 
+
+<style id="sg-ui-20261215">
+  /* ── 2026-12-15 6가지 일괄 개편 ── */
+  /* ① 트레이너 카드 전문분야(목적) 배지 확대 */
+  .tr-goal{font-size:11.5px;font-weight:800;letter-spacing:.005em;padding:5px 11px;border-radius:999px;line-height:1.35;
+    box-shadow:0 2px 7px -3px rgba(146,64,14,.45);max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis;}
+  @media (max-width:640px){ .tr-goal{font-size:11px;padding:4px 10px;} }
+
+  /* ② 후기 필터(모바일 선택 박스): 투명 배경 + 얇은 테두리, 라벨은 박스 위, 문구 잘림 없음 */
+  @media (max-width:1024px){
+    .sg-rev-filters{align-items:flex-start;gap:6px;}
+    .sg-fgrp{flex-direction:column;align-items:stretch;gap:3px;min-width:0;}
+    .sg-fgrp .sg-lb{font-size:9.5px;font-weight:800;letter-spacing:0;color:#64748B;line-height:1.2;}
+    .sg-sel{display:block;width:100%;min-width:0;max-width:100%;
+      padding:7px 17px 7px 7px;border:1px solid #CBD5E1;border-radius:8px;
+      background-color:transparent;background-image:none;
+      font-family:inherit;font-size:10.5px;font-weight:700;color:#334155;line-height:1.3;
+      text-overflow:ellipsis;cursor:pointer;
+      -webkit-appearance:none;-moz-appearance:none;appearance:none;
+      background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2364748B' d='M0 0h10L5 6z'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 5px center;background-size:8px 5px;}
+    .sg-sel:focus{outline:none;border-color:#0F172A;}
+  }
+  @media (max-width:360px){
+    .sg-rev-filters{gap:4px;}
+    .sg-fgrp .sg-lb{font-size:9px;}
+    .sg-sel{padding:6px 15px 6px 6px;font-size:10px;background-position:right 4px center;}
+  }
+
+  /* ③ 모바일 맨 위로(^) 플로팅 버튼 — 하단 고정바 위 */
+  .sg-top{display:none;}
+  @media (max-width:1024px){
+    .sg-top{display:flex;position:fixed;right:14px;bottom:78px;z-index:998;width:42px;height:42px;
+      align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
+      border:1px solid rgba(255,255,255,.24);background:rgba(15,23,42,.88);color:#fff;
+      box-shadow:0 10px 24px -14px rgba(2,6,23,.9);
+      opacity:0;visibility:hidden;transform:translateY(6px);
+      transition:opacity .18s ease,transform .18s ease,visibility .18s ease;}
+    .sg-top.is-on{opacity:1;visibility:visible;transform:none;}
+    .sg-top:active{transform:translateY(1px);}
+  }
+
+  /* ⑥ 후기 아카이브: 요약·사진·토글·더보기 */
+  .sg-rcard-sum{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;margin-bottom:10px;list-style:none;}
+  .sg-rcard-sum li{display:flex;gap:6px;font-size:12.5px;color:#334155;line-height:1.62;}
+  .sg-rcard-sum li + li{margin-top:4px;}
+  .sg-rcard-sum li::before{content:"•";color:#D97706;font-weight:900;flex:0 0 auto;}
+  .sg-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .sg-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;}
+  .sg-thumb:hover{border-color:#0F172A;}
+  .sg-rev-toggle{width:100%;margin-top:2px;padding:9px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;
+    font-family:inherit;font-size:12px;font-weight:800;color:#0F172A;cursor:pointer;}
+  .sg-rev-toggle:hover{background:#F1F5F9;border-color:#0F172A;}
+  .sg-review-body{display:none;margin-top:8px;padding:12px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;
+    font-size:12.5px;color:#334155;line-height:1.78;white-space:pre-line;}
+  .sg-review-body.is-open{display:block;}
+  .sg-more-wrap{grid-column:1 / -1;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px;}
+  .sg-more-btn{width:100%;max-width:420px;padding:12px;border-radius:12px;border:1px solid #CBD5E1;background:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:800;color:#0F172A;cursor:pointer;}
+  .sg-more-btn:hover{background:#F1F5F9;border-color:#0F172A;}
+  .sg-rev-count{margin:0 0 10px;font-size:11.5px;font-weight:700;color:#64748B;}
+</style>
 </head>
 <body>
 
@@ -1541,33 +1605,33 @@
           <span class="sg-lb">목적</span>
           <div class="sg-pills" data-for="cat"></div>
           <select id="sg-cat-filter" class="sg-sel" aria-label="후기 목적 필터">
-            <option value="전체">전체</option>
-            <option value="다이어트">다이어트</option>
-            <option value="바디 밸런스(체형 교정)">바디 밸런스(체형 교정)</option>
-            <option value="통증·재활 케어">통증·재활 케어</option>
+            <option value="전체" data-label="전체">전체</option>
+            <option value="다이어트" data-label="다이어트">다이어트</option>
+            <option value="바디 밸런스(체형 교정)" data-label="바디 밸런스(체형 교정)">체형 교정</option>
+            <option value="통증·재활 케어" data-label="통증·재활 케어">통증·재활</option>
           </select>
         </div>
         <div class="sg-fgrp">
           <span class="sg-lb">기간</span>
           <div class="sg-pills" data-for="type"></div>
           <select id="sg-type-filter" class="sg-sel" aria-label="후기 기간 필터">
-            <option value="전체">전체 기간</option>
-            <option value="스타터 PT (1~2개월)">스타터 PT (1~2개월)</option>
-            <option value="6개월 이상 장기 PT">6개월 이상 장기 PT</option>
+            <option value="전체" data-label="전체 기간">전체</option>
+            <option value="스타터 PT (1~2개월)" data-label="스타터 PT (1~2개월)">1~2개월</option>
+            <option value="6개월 이상 장기 PT" data-label="6개월 이상 장기 PT">6개월 이상</option>
           </select>
         </div>
         <div class="sg-fgrp">
           <span class="sg-lb">트레이너</span>
           <div class="sg-pills" data-for="trainer"></div>
           <select id="sg-trainer-filter" class="sg-sel" aria-label="후기 트레이너 필터">
-            <option value="all">트레이너 전체</option>
-            <option value="yc_kai">케이 트레이너</option>
-            <option value="yc_sunny">써니 트레이너</option>
-            <option value="yc_shint">신트 트레이너</option>
-            <option value="yc_jina">지나 트레이너</option>
-            <option value="yc_yohan">요한 트레이너</option>
-            <option value="yc_ung">웅 트레이너</option>
-            <option value="yc_yoon">윤 트레이너</option>
+            <option value="all" data-label="트레이너 전체">전체</option>
+            <option value="yc_kai" data-label="케이 트레이너">케이</option>
+            <option value="yc_sunny" data-label="써니 트레이너">써니</option>
+            <option value="yc_shint" data-label="신트 트레이너">신트</option>
+            <option value="yc_jina" data-label="지나 트레이너">지나</option>
+            <option value="yc_yohan" data-label="요한 트레이너">요한</option>
+            <option value="yc_ung" data-label="웅 트레이너">웅</option>
+            <option value="yc_yoon" data-label="윤 트레이너">윤</option>
           </select>
         </div>
       </div>
@@ -1860,6 +1924,10 @@
             <div class="vl"><b>발산역 약 7분(1.1km) · 마곡나루역 약 9분(2.7km)</b><small>2026년 12월 12일 교통 상황 기준 조회 · 시간대에 따라 달라질 수 있습니다</small></div>
           </div>
           <div class="info-row">
+            <div class="lb">차량 반경</div>
+            <div class="vl"><b>가양역 약 6분(1.4km) · 마곡역 약 8분(2.0km) · 증미역 약 11분(2.1km) · 등촌역 약 11분(3.1km) · 방화역 약 15분(3.5km)</b><small>TMAP 2026년 12월 실측 차량 기준 · 건물 내 3시간 무료 주차로 차로 오셔도 주차비 부담이 없습니다 · 시간대에 따라 달라질 수 있습니다</small></div>
+          </div>
+          <div class="info-row">
             <div class="lb">주차</div>
             <div class="vl"><b>대룡드림타워 1차 건물 내 주차장 3시간 무료</b><small>건물 지하 주차장 · 파리바게트 옆 입구로 진입</small></div>
           </div>
@@ -1881,22 +1949,13 @@
           </div>
         </div>
 
-        <aside class="cta-card">
-          <h3>방문 상담 · 체험 예약</h3>
-          <p>운동 목적과 시간대를 알려주시면 그에 맞는 이용 방법과 담당 트레이너만 안내해 드립니다. 등록을 재촉하지 않습니다.</p>
-          <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/649268" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 예약하기</span></a>
-          <a class="btn btn-insta" href="https://www.instagram.com/squaregym_yangcheon" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg><span>인스타그램 구경하기</span></a>
-          <a class="btn btn-ghost" href="tel:0263470251"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.59a1 1 0 0 1-.25 1.01l-2.2 2.19z"/></svg><span>전화로 문의하기</span></a>
-          <p class="tel"><b>02-6347-0251</b>네이버 안심번호 0507-1390-0257</p>
-        </aside>
       </div>
 
-      <div class="brand-links" aria-label="스퀘어짐 양천향교점 공식 채널 바로가기">
+      <div class="brand-links" role="navigation" aria-label="스퀘어짐 양천향교점 공식 채널 바로가기">
         <a class="brand-btn naver" href="https://m.place.naver.com/place/1654057593/home" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 플레이스</span></a>
-        <a class="brand-btn naver" href="https://booking.naver.com/booking/6/bizes/649268" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 예약</span></a>
         <a class="brand-btn naver-outline" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 공식 블로그</span></a>
         <a class="brand-btn insta" href="https://www.instagram.com/squaregym_yangcheon" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg><span>인스타그램</span></a>
-        <a class="brand-btn naver-outline" href="https://maps.google.com/?cid=13270724963887140454" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>구글 지도</span></a>
+        <a class="brand-btn maps" href="https://maps.google.com/?cid=13270724963887140454" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>구글 지도</span></a>
       </div>
     </section>
 
@@ -2084,6 +2143,29 @@
     </div>
   </div>
 
+
+  <button type="button" class="sg-top" id="sgTop" aria-label="맨 위로 이동">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5l7 7-1.6 1.6L13 9.2V19h-2V9.2L6.6 13.6 5 12z"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("sgTop");
+      if (!btn) return;
+      var mq = window.matchMedia("(max-width:1024px)");
+      function update() {
+        if (mq.matches && window.scrollY > 320) { btn.classList.add("is-on"); }
+        else { btn.classList.remove("is-on"); }
+      }
+      btn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
+  </script>
+
   <div class="sg-mobile-bar" aria-label="모바일 빠른 메뉴">
     <a href="https://m.booking.naver.com/booking/6/bizes/649268/items/6001379?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer" onclick="window.sgTrack && window.sgTrack('click_naver_booking',{branch_code:'yangcheon',source:'mobile_bar'})" style="background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M13.8 12.6L10.0 7H7v10h3.2v-5.6L14.0 17H17V7h-3.2v5.6z" fill="#fff"/></svg><span>네이버 예약</span></a>
     <a href="https://pf.kakao.com/_CcFub" target="_blank" rel="noopener noreferrer" onclick="window.sgTrack && window.sgTrack('click_messenger',{branch_code:'yangcheon',channel:'kakao',source:'mobile_bar'})" style="background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;"><svg class="b-ic" style="color:#FEE500" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.477 3 2 6.518 2 10.857c0 2.79 1.858 5.24 4.66 6.627-.154.557-.99 3.585-1.028 3.748 0 0-.02.172.091.238.112.067.243.015.243.015.32-.045 3.708-2.426 4.294-2.838.562.081 1.144.124 1.74.124 5.523 0 10-3.518 10-7.914C22 6.518 17.523 3 12 3z"/></svg><span>카카오톡</span></a>
@@ -2159,7 +2241,7 @@
           var wrap = document.querySelector('.sg-pills[data-for="' + k + '"]');
           if (!sel || !wrap) return;
           wrap.innerHTML = Array.prototype.map.call(sel.options, function(o) {
-            return '<button type="button" class="sg-pill" data-filter="' + k + '" data-val="' + String(o.value).replace(/"/g, "&quot;") + '">' + o.textContent + '</button>';
+            return '<button type="button" class="sg-pill" data-filter="' + k + '" data-val="' + String(o.value).replace(/"/g, "&quot;") + '">' + (o.getAttribute("data-label") || o.textContent) + '</button>';
           }).join("");
         });
       }
