@@ -1070,6 +1070,24 @@
     .sg-tr-link { background: none; border: none; padding: 0; font-weight: 800; color: #0F172A; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 12px; }
     .sg-tr-link:hover { color: #D97706; }
     .sg-mbtn { padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer; }
+    /* 2026-12-15: 카드 첫 화면에는 핵심 요약만 보이고 후기 원문은 '전체 후기 보기'로 펼칩니다 */
+    .sg-rcard-sum { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; list-style: none; }
+    .sg-rcard-sum li { display: flex; gap: 6px; font-size: 12.5px; color: #334155; line-height: 1.62; }
+    .sg-rcard-sum li + li { margin-top: 4px; }
+    .sg-rcard-sum li::before { content: "•"; color: #D97706; font-weight: 900; flex: 0 0 auto; }
+    .sg-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sg-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; cursor: pointer; }
+    .sg-thumb:hover { border-color: #0F172A; }
+    .sg-rev-toggle { width: 100%; margin-top: 2px; padding: 9px 12px; border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; font-family: inherit; font-size: 12px; font-weight: 800; color: #0F172A; cursor: pointer; }
+    .sg-rev-toggle:hover { background: #F1F5F9; border-color: #0F172A; }
+    .sg-rev-toggle:focus-visible { outline: 2px solid #0F172A; outline-offset: 1px; }
+    .sg-review-body { display: none; margin-top: 8px; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff; font-size: 12.5px; color: #334155; line-height: 1.78; white-space: pre-line; }
+    .sg-review-body.is-open { display: block; }
+    .sg-more-wrap { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+    .sg-more-btn { width: 100%; max-width: 420px; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; background: #fff; font-family: inherit; font-size: 12.5px; font-weight: 800; color: #0F172A; cursor: pointer; }
+    .sg-more-btn:hover { background: #F1F5F9; border-color: #0F172A; }
+    .sg-more-btn:focus-visible { outline: 2px solid #0F172A; outline-offset: 1px; }
+    .sg-rev-count { margin: 0 0 10px; font-size: 11.5px; font-weight: 700; color: #64748B; }
     .sg-modal { position: fixed; inset: 0; background: rgba(2,6,23,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
     .sg-modal.is-open { display: flex; }
     .sg-modal-box { background: #fff; border-radius: 18px; max-width: 640px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
@@ -1553,6 +1571,7 @@
           </select>
         </div>
       </div>
+      <div id="sg-review-count" class="sg-rev-count"></div>
       <div id="sg-review-grid" class="sg-rev-grid"></div>
     </section>
     
@@ -2077,6 +2096,8 @@
       var cfg = window.SQUAREGYM_ARCHIVE_CONFIG || {};
       var allReviews = [];
       var fCat = "전체", fType = "전체", fTr = "all";
+      var REVIEW_PAGE_SIZE = 6;   // 처음에 보이는 후기 수(최신순). 더보기로 6건씩 추가 표시
+      var shownReviews = REVIEW_PAGE_SIZE;
 
       window.sgCloseModal = function() {
         document.getElementById("sg-media-modal").classList.remove("is-open");
@@ -2110,7 +2131,11 @@
         var h = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' + tabs.map(function(t){
           return '<button type="button" onclick="sgOpenMedia(\'' + rid + '\',\'' + t.k + '\')" class="sg-fbtn ' + (t.k === cur ? 'is-on' : '') + '">' + t.l + '</button>';
         }).join('') + '</div>';
-        if (d.image) h += '<img src="' + d.image + '" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;" />';
+        // 올린 사진을 모두 보여 줍니다(한 칸에 여러 장이면 순서대로)
+        var imgs = (Array.isArray(d.images) && d.images.length) ? d.images : (d.image ? [d.image] : []);
+        imgs.forEach(function (src) {
+          h += '<img src="' + src + '" loading="lazy" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;" />';
+        });
         if (d.note) h += '<div style="padding:12px;background:#F8FAFC;border:1px solid #e2e8f0;border-radius:10px;">' + d.note + '</div>';
         document.getElementById("sg-mm-body").innerHTML = h;
         document.getElementById("sg-media-modal").classList.add("is-open");
@@ -2155,10 +2180,66 @@
           var sel = document.getElementById(FILTER_IDS[b.getAttribute("data-filter")]);
           if (!sel) return;
           sel.value = b.getAttribute("data-val");
-          readFilters(); syncFilterPills(); renderReviews();
+          readFilters(); syncFilterPills(); shownReviews = REVIEW_PAGE_SIZE; renderReviews();
         });
       });
       buildFilterPills(); syncFilterPills();
+
+      // 화면에 넣는 값은 모두 escape 합니다(후기 원문은 시트·AI를 거치므로 HTML로 해석되면 안 됨)
+      function sgEscape(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      var SG_MEDIA_DEF = [
+        { k: "inbody", l: "📊 인바디" },
+        { k: "diet", l: "🍽️ 식단" },
+        { k: "photo", l: "📸 비포·애프터" },
+        { k: "log", l: "📝 운동 일지" }
+      ];
+      // 핵심 요약 2~3줄 — 새 후기는 summary, 예전 후기는 q1~q3를 사용합니다.
+      function reviewSummaryLines(r) {
+        var raw = (r.summary && r.summary.length) ? r.summary : [r.q1, r.q2, r.q3];
+        return raw.filter(function (v) { return v && String(v).trim(); })
+          .slice(0, 3)
+          .map(function (v) { return String(v).trim(); });
+      }
+      // 올린 사진만 사용합니다. 동의·사진이 없는 항목은 버튼도 미리보기도 함께 숩니다.
+      function reviewMediaImages(r, key) {
+        var allowed = { inbody: r.consent_inbody, diet: r.consent_diet, photo: r.consent_photo, log: r.consent_log }[key];
+        if (!allowed) return [];
+        var m = (r.media || {})[key] || {};
+        if (m.images && m.images.length) return m.images.filter(Boolean);
+        return m.image ? [m.image] : [];
+      }
+      function reviewCardHtml(r) {
+        var sum = reviewSummaryLines(r);
+        var thumbs = [], btns = [];
+        SG_MEDIA_DEF.forEach(function (d) {
+          var imgs = reviewMediaImages(r, d.k);
+          if (!imgs.length) return;
+          btns.push('<button type="button" class="sg-mbtn" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')">' + d.l + ' <span style="color:#94a3b8;">' + imgs.length + '</span></button>');
+          thumbs.push('<img src="' + imgs[0] + '" alt="' + d.l + ' 사진" class="sg-thumb" loading="lazy" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')" />');
+        });
+        var hasReview = !!(r.review_text && String(r.review_text).trim());
+        return '<article class="sg-rcard">' +
+          '<div>' +
+            '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + sgEscape(r.category) + '</span> <span class="sg-badge-amb">' + sgEscape(r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + sgEscape(r.created_date) + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px;gap:8px;"><span>' + sgEscape(r.member_label) + '</span><button type="button" class="sg-tr-link" onclick="sgOpenCard(\'' + r.trainer_id + '\')">담당: ' + sgEscape(r.trainer_name) + ' ↗</button></div>' +
+            '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgEscape(r.headline) + '</h3>' +
+            (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgEscape(line) + '</span></li>'; }).join('') + '</ul>' : '') +
+            (thumbs.length ? '<div class="sg-thumbs">' + thumbs.join('') + '</div>' : '') +
+            (hasReview
+              ? '<button type="button" class="sg-rev-toggle" aria-expanded="false" aria-controls="sg-rv-' + r.id + '" onclick="sgToggleReview(\'' + r.id + '\', this)">전체 후기 보기 ▾</button>' +
+                '<div class="sg-review-body" id="sg-rv-' + r.id + '">' + sgEscape(r.review_text) + '</div>'
+              : '') +
+          '</div>' +
+          '<div>' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;"><span style="font-size:11px;color:#94a3b8;">' + sgEscape(r.hashtags || '') + '</span><div style="display:flex;gap:4px;flex-wrap:wrap;">' + btns.join('') + '</div></div>' +
+            (r.discount_provided ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10px;color:#94a3b8;">※ 소정의 할인 혜택을 제공받아 작성된 실제 회원 후기입니다.</div>' : '') +
+          '</div>' +
+        '</article>';
+      }
 
       function renderReviews() {
         var list = allReviews.filter(function(r){
@@ -2169,38 +2250,49 @@
         });
 
         var grid = document.getElementById("sg-review-grid");
+        var count = document.getElementById("sg-review-count");
         if (!list.length) {
+          if (count) { count.textContent = ""; count.style.display = "none"; }
           grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px 16px;border:1px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:13px;">해당 조건에 맞는 후기가 아직 없습니다. 다른 필터를 선택해 보세요.</div>';
           return;
         }
-        grid.innerHTML = list.map(function(r){
-          var m = r.media || {}, btns = [];
-          if (r.consent_inbody && m.inbody) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'inbody\')" class="sg-mbtn">📊 인바디</button>');
-          if (r.consent_diet && m.diet) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'diet\')" class="sg-mbtn">🍽️ 식단</button>');
-          if (r.consent_photo && m.photo) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'photo\')" class="sg-mbtn">📸 비포·애프터</button>');
-          if (r.consent_log && m.log) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'log\')" class="sg-mbtn">📝 운동 일지</button>');
-          return '<article class="sg-rcard">' +
-            '<div>' +
-              '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + r.category + '</span> <span class="sg-badge-amb">' + (r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + r.created_date + '</span></div>' +
-              '<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px;"><span>' + r.member_label + '</span><button type="button" class="sg-tr-link" onclick="sgOpenCard(\'' + r.trainer_id + '\')">담당: ' + r.trainer_name + ' ↗</button></div>' +
-              '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + r.headline + '</h3>' +
-              '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:12px;color:#475569;line-height:1.6;margin-bottom:10px;">' +
-                (r.q1 ? '<div><b>• 시작·유지 이유:</b> ' + r.q1 + '</div>' : '') +
-                (r.q2 ? '<div><b>• 만족 포인트:</b> ' + r.q2 + '</div>' : '') +
-                (r.q3 ? '<div><b>• 느낀 변화:</b> ' + r.q3 + '</div>' : '') +
-              '</div>' +
-            '</div>' +
-            '<div>' +
-              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;color:#94a3b8;">' + (r.hashtags || '') + '</span><div style="display:flex;gap:4px;flex-wrap:wrap;">' + btns.join('') + '</div></div>' +
-              (r.discount_provided ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10px;color:#94a3b8;">※ 소정의 할인 혜택을 제공받아 작성된 실제 회원 후기입니다.</div>' : '') +
-            '</div>' +
-          '</article>';
-        }).join("");
+        if (shownReviews < REVIEW_PAGE_SIZE) shownReviews = REVIEW_PAGE_SIZE;
+        var visible = list.slice(0, shownReviews);
+        var rest = list.length - visible.length;
+        if (count) {
+          count.style.display = "";
+          count.textContent = "전체 " + list.length + "건 중 " + visible.length + "건 표시" + (rest > 0 ? " · 더보기로 나머지 " + rest + "건을 볼 수 있습니다" : "");
+        }
+        grid.innerHTML = visible.map(reviewCardHtml).join("") + (rest > 0
+          ? '<div class="sg-more-wrap"><button type="button" class="sg-more-btn" onclick="sgShowMoreReviews()">더보기 (나머지 ' + rest + '건) ▾</button></div>'
+          : "");
       }
+
+      // 처음에는 최신 6건만 보이고, 더보기로 6건씩 더 펼칩니다.
+      window.sgShowMoreReviews = function () {
+        shownReviews += REVIEW_PAGE_SIZE;
+        renderReviews();
+      };
+      // 후기 원문 접기/펼치기
+      window.sgToggleReview = function (id, btn) {
+        var el = document.getElementById("sg-rv-" + id);
+        if (!el) return;
+        var open = el.classList.toggle("is-open");
+        if (btn) {
+          btn.textContent = open ? "후기 접기 ▴" : "전체 후기 보기 ▾";
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      };
+      // 화면 확인·미리보기용: 후기 목록을 직접 넣어 렌더링합니다(시트 연동 전 확인용).
+      window.sgSetReviews = function (list) {
+        allReviews = Array.isArray(list) ? list : [];
+        shownReviews = REVIEW_PAGE_SIZE;
+        renderReviews();
+      };
 
       ["sg-cat-filter", "sg-type-filter", "sg-trainer-filter"].forEach(function(id){
         var el = document.getElementById(id);
-        if (el) el.addEventListener("change", function(){ readFilters(); syncFilterPills(); renderReviews(); });
+        if (el) el.addEventListener("change", function(){ readFilters(); syncFilterPills(); shownReviews = REVIEW_PAGE_SIZE; renderReviews(); });
       });
 
       if (cfg.API_URL) {
@@ -2210,8 +2302,7 @@
           .catch(function(){ renderReviews(); });
       } else {
         renderReviews();
-      }
-    })();
+      }    })();
   </script>
 
 </body>
