@@ -1113,6 +1113,15 @@
       background: #F8FAFC !important;
       border-color: #0F172A !important;
     }
+    /* 상단 히어로(어두운 배경 사진) 버튼은 전화 버튼과 같이 흰 글자로 */
+    .panel .hero .btn-naver, .panel .hero .btn-kakao, .panel .hero .btn-insta {
+      color: #FFFFFF !important;
+      border-color: rgba(255,255,255,0.35) !important;
+    }
+    .panel .hero .btn-naver:hover, .panel .hero .btn-kakao:hover, .panel .hero .btn-insta:hover {
+      background: rgba(255,255,255,0.10) !important;
+      border-color: rgba(255,255,255,0.70) !important;
+    }
     .btn-naver .b-ic { color: #03C75A !important; }
     .btn-kakao .b-ic { color: #FEE500 !important; }
     .btn-insta .b-ic { color: #E4405F !important; }
@@ -1137,9 +1146,9 @@
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page"><span class="ic" aria-hidden="true">◆</span>센터소개<span class="n">01</span></a>
     <a href="#trainers" data-tab="trainers"><span class="ic" aria-hidden="true">✦</span>트레이너<span class="n">02</span></a>
     <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
-    <a href="#news" data-tab="news"><span class="ic" aria-hidden="true">★</span>가격표 · 새소식<span class="n">03</span></a>
-    <a href="#faq" data-tab="faq"><span class="ic" aria-hidden="true">?</span>자주 묻는 질문<span class="n">04</span></a>
-    <a href="#visit" data-tab="visit"><span class="ic" aria-hidden="true">◉</span>오시는 길<span class="n">05</span></a>
+    <a href="#news" data-tab="news"><span class="ic" aria-hidden="true">★</span>가격표 · 새소식<span class="n">04</span></a>
+    <a href="#faq" data-tab="faq"><span class="ic" aria-hidden="true">?</span>자주 묻는 질문<span class="n">05</span></a>
+    <a href="#visit" data-tab="visit"><span class="ic" aria-hidden="true">◉</span>오시는 길<span class="n">06</span></a>
   </nav>
 
   <div class="side-cta">
@@ -1171,7 +1180,7 @@
   <nav class="tabs" aria-label="메뉴">
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page">소개</a>
     <a href="#trainers" data-tab="trainers">트레이너</a>
-    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
+    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기</a>
     <a href="#news" data-tab="news">가격·혜택</a>
     <a href="#faq" data-tab="faq">FAQ</a>
     <a href="#visit" data-tab="visit">오시는길</a>
@@ -1239,8 +1248,7 @@
           <div><b>트레이너 7인</b><span>생활체육지도사 · STOTT 필라테스 · 피지크 1위</span></div>
           <span class="ar" aria-hidden="true">→</span>
         </a>
-        <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
-    <a href="#news" data-tab="news">
+        <a href="#news" data-tab="news">
           <span class="qk">PRICE</span>
           <div><b>12월 가격표</b><span>헬스 3개월 15만 · PT 8회+2개월 25만</span></div>
           <span class="ar" aria-hidden="true">→</span>
@@ -1849,7 +1857,7 @@
       <div class="phead">
         <span class="eyebrow">FAQ</span>
         <h2 class="sec" id="faq-title">자주 묻는 질문 (FAQ)</h2>
-        <p class="sec-sub">가격·주차·거리·요가·트레이너·혼잡도까지, 방문과 등록 전에 가장 많이 물어보시는 핵심 질문 18가지입니다. 질문을 누르면 답변이 열립니다. 더 자세한 질문과 답변은 llms.txt에 정리해 두었습니다.</p>
+        <p class="sec-sub">가격·주차·거리·요가·트레이너·혼잡도까지, 방문과 등록 전에 가장 많이 물어보시는 핵심 질문 18가지입니다. 답변까지 모두 펼쳐 한눈에 확인하실 수 있습니다. 더 자세한 질문과 답변은 llms.txt에 정리해 두었습니다.</p>
       </div>
 
       <div class="faq-list">
