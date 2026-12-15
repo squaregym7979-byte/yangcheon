@@ -1063,8 +1063,14 @@
     .sg-rcard-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 10px; font-size: 11px; }
     .sg-badge-dark { background: #0F172A; color: #fff; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
     .sg-badge-amb { background: #FFF7ED; color: #D97706; border: 1px solid #FDE68A; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
-    .sg-tr-link { background: none; border: none; padding: 0; font-weight: 800; color: #0F172A; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 12px; }
-    .sg-tr-link:hover { color: #D97706; }
+    /* 담당 트레이너: 후기 카드에서 한눈에 보이는 포인트 컬러 배지 (2026-12-15) */
+    .sg-tr-link { display: inline-flex; align-items: center; gap: 3px; max-width: 62%; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid #BBF7D0; background: #ECFDF5; color: #047857; font-family: inherit; font-size: 11.5px;
+      font-weight: 800; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-decoration: none; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+    .sg-tr-link b { color: #166534; font-weight: 900; }
+    .sg-tr-link:hover { background: #D1FAE5; border-color: #86EFAC; color: #065F46; }
+    .sg-tr-link:hover b { color: #065F46; }
     .sg-mbtn { padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer; }
     /* 2026-12-15: 카드 첫 화면에는 핵심 요약만 보이고 후기 원문은 '전체 후기 보기'로 펼칩니다 */
     .sg-rcard-sum { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; list-style: none; }
@@ -2252,14 +2258,14 @@
         var cur = tabs.some(function(t){ return t.k === tab; }) ? tab : tabs[0].k;
         var d = m[cur] || {};
         if (window.sgTrack) window.sgTrack("view_review_media", { branch_code: BRANCH, media_type: cur });
-        document.getElementById("sg-mm-sub").textContent = (r.trainer_name || "") + " · " + (r.progress_label || r.category);
-        document.getElementById("sg-mm-title").textContent = r.member_label + " 인증 자료";
+        document.getElementById("sg-mm-sub").textContent = sgSpaceBranch(r.trainer_name || "") + " · " + sgSpaceBranch(r.progress_label || r.category);
+        document.getElementById("sg-mm-title").textContent = sgSpaceBranch(r.member_label) + " 인증 자료";
         var h = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' + tabs.map(function(t){
           return '<button type="button" onclick="sgOpenMedia(\'' + rid + '\',\'' + t.k + '\')" class="sg-fbtn ' + (t.k === cur ? 'is-on' : '') + '">' + t.l + '</button>';
         }).join('') + '</div>';
         // 올린 사진을 모두 보여 줍니다(한 칸에 여러 장이면 순서대로)
         if (cur === "video") h += sgYoutubeEmbedHtml(r);
-        var imgs = (Array.isArray(d.images) && d.images.length) ? d.images : (d.image ? [d.image] : []);
+        var imgs = ((Array.isArray(d.images) && d.images.length) ? d.images : (d.image ? [d.image] : [])).map(sgImgUrl).filter(Boolean);
         imgs.forEach(function (src) {
           h += '<img src="' + src + '" loading="lazy" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;" />';
         });
@@ -2410,6 +2416,52 @@
           .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
+
+      // ── 시트·AI에서 섞여 들어오는 값 정리 (2026-12-15) ──
+      // 1) 드라이브 이미지 주소: 마크다운 링크·file/d·uc?id 등 어떤 형태여도 파일 ID만 뽑아 lh3 주소로 바꿉니다.
+      function sgDriveFileId(value) {
+        var s = String(value == null ? "" : value).trim();
+        if (!s) return "";
+        s = s.replace(/\[[^\]]*\]\([^)]*\)/g, " ").replace(/[<>"']/g, " ").trim();
+        var m = s.match(/(?:lh3\.googleusercontent\.com\/d\/|drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#\s]*?&)?id=)|docs\.google\.com\/(?:file\/d\/|uc\?(?:[^#\s]*?&)?id=))(\S+)/);
+        if (m && m[1]) {
+          var id = m[1].replace(/[^A-Za-z0-9_-].*$/, "");
+          if (id.length >= 10) return id;
+        }
+        var tokens = s.split(/[\s,;]+/).filter(function (t) { return /^[A-Za-z0-9_-]{20,}$/.test(t); });
+        return tokens.length ? tokens[0] : "";
+      }
+      function sgImgUrl(value) {
+        var s = String(value == null ? "" : value).trim();
+        if (!s) return "";
+        var id = sgDriveFileId(s);
+        if (id) return "https://lh3.googleusercontent.com/d/" + id;
+        return /^https?:\/\//i.test(s) ? s : "";
+      }
+      // 2) 날짜: UTC ISO 문자열을 한국 시간(Asia/Seoul) 기준 YYYY.MM.DD 로 표시합니다.
+      function sgDateKst(value) {
+        var s = String(value == null ? "" : value).trim();
+        if (!s) return "";
+        var plain = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})$/);
+        if (plain) return plain[1] + "." + ("0" + plain[2]).slice(-2) + "." + ("0" + plain[3]).slice(-2);
+        var d = new Date(s);
+        if (isNaN(d.getTime())) return s.slice(0, 10).replace(/-/g, ".");
+        try {
+          var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+          var get = function (k) { for (var i = 0; i < parts.length; i++) { if (parts[i].type === k) return parts[i].value; } return ""; };
+          var y = get("year"), mo = get("month"), da = get("day");
+          if (y && mo && da) return y + "." + mo + "." + da;
+        } catch (e) {}
+        return d.getFullYear() + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + ("0" + d.getDate()).slice(-2);
+      }
+      // 3) 지점명 띄어쓰기: "스퀘어짐가좌점" → "스퀘어짐 가좌점"
+      function sgSpaceBranch(value) {
+        return String(value == null ? "" : value)
+          .replace(/스퀘어짐\s*(당산점|양천향교점|가좌점|증산점)/g, "스퀘어짐 $1")
+          .replace(/스퀘어짐(?=[가-힣])/g, "스퀘어짐 ");
+      }
+      // 화면에 넣는 후기 텍스트: 지점명 띄어쓰기 정리 후 escape
+      function sgText(v) { return sgEscape(sgSpaceBranch(v)); }
       var SG_MEDIA_DEF = [
         { k: "inbody", l: "📊 인바디" },
         { k: "diet", l: "🍽️ 식단" },
@@ -2431,7 +2483,7 @@
         var short = /\/shorts\//i.test(String(r.youtube_url || ""));
         return '<div class="sg-yt' + (short ? ' is-short' : '') + '">' +
           '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&amp;playsinline=1" title="' +
-          sgEscape((r.member_label || "회원") + " 후기 영상") + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+          sgText((r.member_label || "회원") + " 후기 영상") + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
           '</div>';
       }
       // 핵심 요약 2~3줄 — 새 후기는 summary, 예전 후기는 q1~q3를 사용합니다.
@@ -2446,8 +2498,9 @@
         var allowed = { inbody: r.consent_inbody, diet: r.consent_diet, photo: r.consent_photo, log: r.consent_log }[key];
         if (!allowed) return [];
         var m = (r.media || {})[key] || {};
-        if (m.images && m.images.length) return m.images.filter(Boolean);
-        return m.image ? [m.image] : [];
+        var list = (m.images && m.images.length) ? m.images.filter(Boolean) : (m.image ? [m.image] : []);
+        // 구글 드라이브 주소(마크다운·file/d·uc?id 혼용)는 lh3 주소로 바꿔 이미지가 깨지지 않게 합니다.
+        return list.map(sgImgUrl).filter(Boolean);
       }
       function reviewCardHtml(r) {
         var sum = reviewSummaryLines(r);
@@ -2461,19 +2514,19 @@
         var hasReview = !!(r.review_text && String(r.review_text).trim());
         return '<article class="sg-rcard">' +
           '<div>' +
-            '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + sgEscape(r.category) + '</span> <span class="sg-badge-amb">' + sgEscape(r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + sgEscape(r.created_date) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px;gap:8px;"><span>' + sgEscape(r.member_label) + '</span><button type="button" class="sg-tr-link" onclick="sgOpenCard(\'' + r.trainer_id + '\')">담당: ' + sgEscape(r.trainer_name) + ' ↗</button></div>' +
-            '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgEscape(r.headline) + '</h3>' +
-            (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgEscape(line) + '</span></li>'; }).join('') + '</ul>' : '') +
+            '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + sgText(r.category) + '</span> <span class="sg-badge-amb">' + sgText(r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + sgEscape(sgDateKst(r.created_date)) + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;margin-bottom:6px;gap:8px;"><span style="min-width:0;">' + sgText(r.member_label) + '</span><button type="button" class="sg-tr-link" title="담당 트레이너 명함 보기" onclick="sgOpenCard(\'' + r.trainer_id + '\')"><b>담당</b> ' + sgText(r.trainer_name) + ' ↗</button></div>' +
+            '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgText(r.headline) + '</h3>' +
+            (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgText(line) + '</span></li>'; }).join('') + '</ul>' : '') +
             sgYoutubeEmbedHtml(r) +
             (thumbs.length ? '<div class="sg-thumbs">' + thumbs.join('') + '</div>' : '') +
             (hasReview
               ? '<button type="button" class="sg-rev-toggle" aria-expanded="false" aria-controls="sg-rv-' + r.id + '" onclick="sgToggleReview(\'' + r.id + '\', this)">전체 후기 보기 ▾</button>' +
-                '<div class="sg-review-body" id="sg-rv-' + r.id + '">' + sgEscape(r.review_text) + '</div>'
+                '<div class="sg-review-body" id="sg-rv-' + r.id + '">' + sgText(r.review_text) + '</div>'
               : '') +
           '</div>' +
           '<div>' +
-            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;"><span style="font-size:11px;color:#94a3b8;">' + sgEscape(r.hashtags || '') + '</span><div style="display:flex;gap:4px;flex-wrap:wrap;">' + btns.join('') + '</div></div>' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;"><span style="font-size:11px;color:#94a3b8;">' + sgText(r.hashtags || '') + '</span><div style="display:flex;gap:4px;flex-wrap:wrap;">' + btns.join('') + '</div></div>' +
             (r.discount_provided ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10px;color:#94a3b8;">※ 소정의 할인 혜택을 제공받아 작성된 실제 회원 후기입니다.</div>' : '') +
           '</div>' +
         '</article>';
