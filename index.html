@@ -1205,6 +1205,80 @@
   .sg-more-btn:hover{background:#F1F5F9;border-color:#0F172A;}
   .sg-rev-count{margin:0 0 10px;font-size:11.5px;font-weight:700;color:#64748B;}
 </style>
+
+<style id="sg-ui-20261215-mo">
+  /* ── 2026-12-15 모바일 개편 ──
+     ① 후기 필터: 네이티브 select 대신 커스텀 드롭다운(버튼 아래 인라인 목록)
+     ② GX 외 모든 표: 모바일 화면 폭(360·390px) 안에 맞춤 — 가로 스크롤 없음
+     ③ GX 시간표: 모바일은 요일별 세로 목록, PC는 기존 시간×요일 표 유지 */
+
+  /* ① 커스텀 드롭다운 (모바일 전용, PC는 기존 알약 버튼 사용) */
+  .sg-dd{display:none;}
+  .sg-dd-menu{display:none;}
+  @media (max-width:1024px){
+    .sg-dd{display:block;position:relative;min-width:0;}
+    .sg-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0;
+      padding:7px;border:1px solid #CBD5E1;border-radius:8px;background:transparent;
+      font-family:inherit;font-size:10.5px;font-weight:700;color:#334155;line-height:1.3;letter-spacing:-.01em;
+      text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;}
+    .sg-dd-btn:focus-visible{outline:2px solid #0F172A;outline-offset:1px;}
+    .sg-dd.is-open .sg-dd-btn{border-color:#0F172A;}
+    .sg-dd-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .sg-dd-ar{flex:0 0 auto;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+      border-top:5px solid #64748B;transition:transform .16s ease;}
+    .sg-dd.is-open .sg-dd-ar{transform:rotate(180deg);}
+    .sg-dd-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:80;min-width:100%;width:max-content;
+      max-width:min(240px,calc(100vw - 40px));max-height:min(300px,60vh);overflow-y:auto;padding:4px;
+      border:1px solid #CBD5E1;border-radius:10px;background:#FFFFFF;
+      box-shadow:0 16px 30px -18px rgba(15,23,42,.55);}
+    .sg-dd.is-open .sg-dd-menu{display:block;}
+    .sg-dd-menu .sg-dd-opt{display:block;width:100%;padding:8px 9px;border:0;border-radius:7px;background:none;
+      font-family:inherit;font-size:11px;font-weight:700;color:#475569;line-height:1.35;
+      white-space:nowrap;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+    .sg-dd-menu .sg-dd-opt:hover,.sg-dd-menu .sg-dd-opt:focus-visible{background:#F1F5F9;color:#0F172A;}
+    .sg-dd-menu .sg-dd-opt[aria-selected="true"]{background:#0F172A;color:#FFFFFF;}
+    .sg-fgrp:last-child .sg-dd-menu{left:auto;right:0;}
+  }
+  @media (max-width:360px){
+    .sg-dd-btn{padding:6px;font-size:10px;}
+    .sg-dd-menu .sg-dd-opt{font-size:10.5px;}
+  }
+
+  /* ② GX 외 모든 표 — 모바일 폭 맞춤(칸 비율 + 줄바꿈) */
+  @media (max-width:640px){
+    .table-wrap{overflow-x:visible;}
+    table{min-width:0;width:100%;table-layout:fixed;font-size:12px;}
+    table caption{font-size:11px;}
+    table th,table td{white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
+    thead th{padding:8px 4px;font-size:11px;line-height:1.35;}
+    tbody td{padding:8px 4px;line-height:1.5;}
+    td.time{white-space:normal;}
+    .price-table th:first-child{width:30%;}
+    .price-table th:last-child{width:25%;}
+    .price-table td.item,.price-table td.detail,.price-table td.cost{padding-left:6px;padding-right:6px;}
+    .price-table td.item{white-space:normal;}
+    .price-table td.cost{white-space:normal;}
+    .table-note{font-size:11px;}
+  }
+
+  /* ③ GX 시간표 — 모바일 요일별 세로 목록 */
+  .gx-mobile{display:none;}
+  @media (max-width:640px){
+    .gx-wrap{display:none;}
+    .gx-mobile{display:grid;gap:10px;margin:2px 0 12px;}
+    .gx-day{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
+    .gx-day-h{display:flex;align-items:center;gap:7px;margin:0;padding:9px 12px;background:var(--line-soft);
+      font-size:12.5px;font-weight:800;color:#0F172A;letter-spacing:-.01em;line-height:1.35;}
+    .gx-day-list{list-style:none;margin:0;padding:6px 12px 10px;}
+    .gx-slot{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line-soft);
+      font-size:12.5px;line-height:1.45;}
+    .gx-slot:last-child{border-bottom:0;}
+    .gx-t{flex:0 0 94px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;}
+    .gx-cls{flex:1 1 auto;min-width:0;color:#334155;}
+    .gx-cls .yo{color:#B45309;font-weight:800;}
+    .gx-empty{padding:8px 0 2px;font-size:12px;color:#94A3B8;}
+  }
+</style>
 </head>
 <body>
 
@@ -1604,35 +1678,50 @@
         <div class="sg-fgrp">
           <span class="sg-lb">목적</span>
           <div class="sg-pills" data-for="cat"></div>
-          <select id="sg-cat-filter" class="sg-sel" aria-label="후기 목적 필터">
-            <option value="전체" data-label="전체">전체</option>
-            <option value="다이어트" data-label="다이어트">다이어트</option>
-            <option value="바디 밸런스(체형 교정)" data-label="바디 밸런스(체형 교정)">체형 교정</option>
-            <option value="통증·재활 케어" data-label="통증·재활 케어">통증·재활</option>
-          </select>
+                    <div class="sg-dd" data-for="cat">
+            <button type="button" class="sg-dd-btn" id="sg-cat-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sg-cat-menu" aria-label="후기 목적 필터">
+              <span class="sg-dd-txt">전체</span><span class="sg-dd-ar" aria-hidden="true"></span>
+            </button>
+            <div class="sg-dd-menu" id="sg-cat-menu" data-for="cat" role="listbox" aria-label="후기 목적 필터">
+              <button type="button" class="sg-dd-opt" role="option" data-val="전체" data-label="전체" aria-selected="true" tabindex="-1">전체</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="다이어트" data-label="다이어트" aria-selected="false" tabindex="-1">다이어트</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="바디 밸런스(체형 교정)" data-label="바디 밸런스(체형 교정)" aria-selected="false" tabindex="-1">체형 교정</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="통증·재활 케어" data-label="통증·재활 케어" aria-selected="false" tabindex="-1">통증·재활</button>
+            </div>
+          </div>
         </div>
         <div class="sg-fgrp">
           <span class="sg-lb">기간</span>
           <div class="sg-pills" data-for="type"></div>
-          <select id="sg-type-filter" class="sg-sel" aria-label="후기 기간 필터">
-            <option value="전체" data-label="전체 기간">전체</option>
-            <option value="스타터 PT (1~2개월)" data-label="스타터 PT (1~2개월)">1~2개월</option>
-            <option value="6개월 이상 장기 PT" data-label="6개월 이상 장기 PT">6개월 이상</option>
-          </select>
+                    <div class="sg-dd" data-for="type">
+            <button type="button" class="sg-dd-btn" id="sg-type-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sg-type-menu" aria-label="후기 기간 필터">
+              <span class="sg-dd-txt">전체</span><span class="sg-dd-ar" aria-hidden="true"></span>
+            </button>
+            <div class="sg-dd-menu" id="sg-type-menu" data-for="type" role="listbox" aria-label="후기 기간 필터">
+              <button type="button" class="sg-dd-opt" role="option" data-val="전체" data-label="전체 기간" aria-selected="true" tabindex="-1">전체</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="스타터 PT (1~2개월)" data-label="스타터 PT (1~2개월)" aria-selected="false" tabindex="-1">1~2개월</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="6개월 이상 장기 PT" data-label="6개월 이상 장기 PT" aria-selected="false" tabindex="-1">6개월 이상</button>
+            </div>
+          </div>
         </div>
         <div class="sg-fgrp">
           <span class="sg-lb">트레이너</span>
           <div class="sg-pills" data-for="trainer"></div>
-          <select id="sg-trainer-filter" class="sg-sel" aria-label="후기 트레이너 필터">
-            <option value="all" data-label="트레이너 전체">전체</option>
-            <option value="yc_kai" data-label="케이 트레이너">케이</option>
-            <option value="yc_sunny" data-label="써니 트레이너">써니</option>
-            <option value="yc_shint" data-label="신트 트레이너">신트</option>
-            <option value="yc_jina" data-label="지나 트레이너">지나</option>
-            <option value="yc_yohan" data-label="요한 트레이너">요한</option>
-            <option value="yc_ung" data-label="웅 트레이너">웅</option>
-            <option value="yc_yoon" data-label="윤 트레이너">윤</option>
-          </select>
+                    <div class="sg-dd" data-for="trainer">
+            <button type="button" class="sg-dd-btn" id="sg-trainer-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sg-trainer-menu" aria-label="후기 트레이너 필터">
+              <span class="sg-dd-txt">전체</span><span class="sg-dd-ar" aria-hidden="true"></span>
+            </button>
+            <div class="sg-dd-menu" id="sg-trainer-menu" data-for="trainer" role="listbox" aria-label="후기 트레이너 필터">
+              <button type="button" class="sg-dd-opt" role="option" data-val="all" data-label="트레이너 전체" aria-selected="true" tabindex="-1">전체</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="yc_kai" data-label="케이 트레이너" aria-selected="false" tabindex="-1">케이</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="yc_sunny" data-label="써니 트레이너" aria-selected="false" tabindex="-1">써니</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="yc_shint" data-label="신트 트레이너" aria-selected="false" tabindex="-1">신트</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="yc_jina" data-label="지나 트레이너" aria-selected="false" tabindex="-1">지나</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="yc_yohan" data-label="요한 트레이너" aria-selected="false" tabindex="-1">요한</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="yc_ung" data-label="웅 트레이너" aria-selected="false" tabindex="-1">웅</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="yc_yoon" data-label="윤 트레이너" aria-selected="false" tabindex="-1">윤</button>
+            </div>
+          </div>
         </div>
       </div>
       <div id="sg-review-count" class="sg-rev-count"></div>
@@ -1768,7 +1857,7 @@
       <div class="timetable">
         <h3>2027년 1월 요가 GX 개설 예상 시간표</h3>
         <p class="cap">2027년 1월 2일 정식 오픈 기준 예상표입니다. ‘신설 가능’ 타임은 희망 요일·시간을 접수받아 수요 조사 후 개설합니다.</p>
-        <div class="table-wrap">
+        <div class="table-wrap gx-wrap">
           <table class="gx-table">
             <caption class="sr-only">스퀘어짐 양천향교점 2027년 1월 요가 GX 개설 예상 시간표</caption>
             <thead>
@@ -1782,6 +1871,54 @@
             </tbody>
           </table>
         </div>
+        <div class="gx-mobile" role="list" aria-label="GX 시간표 요일별 안내">
+        <div class="gx-day" role="listitem">
+          <h4 class="gx-day-h">월요일</h4>
+          <ul class="gx-day-list">
+            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls">신설 가능</span></li>
+            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls">신설 가능</span></li>
+          </ul>
+        </div>
+        <div class="gx-day" role="listitem">
+          <h4 class="gx-day-h">화요일</h4>
+          <ul class="gx-day-list">
+            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls">신설 가능</span></li>
+            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls">신설 가능</span></li>
+            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+          </ul>
+        </div>
+        <div class="gx-day" role="listitem">
+          <h4 class="gx-day-h">수요일</h4>
+          <ul class="gx-day-list">
+            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls">신설 가능</span></li>
+            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls">신설 가능</span></li>
+          </ul>
+        </div>
+        <div class="gx-day" role="listitem">
+          <h4 class="gx-day-h">목요일</h4>
+          <ul class="gx-day-list">
+            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls">신설 가능</span></li>
+            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls">신설 가능</span></li>
+            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+          </ul>
+        </div>
+        <div class="gx-day" role="listitem">
+          <h4 class="gx-day-h">금요일</h4>
+          <ul class="gx-day-list">
+            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls">신설 가능</span></li>
+            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls"><span class="yo">요가</span></span></li>
+            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls">신설 가능</span></li>
+          </ul>
+        </div>
+        </div>
+
         <p class="table-note">2차 사전 모집 2026.12.07~12.27 · 정식 오픈 2027.01.02 · 요가 단독 등록과 헬스 병행 등록 모두 가능합니다.</p>
       </div>
 
@@ -2224,48 +2361,140 @@
       };
 
       // 필터 상태는 아래 select 3개의 현재 값에서 읽습니다. (값은 기존 필터 버튼과 동일)
+      // ── 후기 필터: 모바일 커스텀 드롭다운 + PC 알약 버튼이 같은 상태를 공유합니다 ──
+      //    (네이티브 <select> 팝업 대신 버튼 아래로 펼쳐지는 인라인 목록을 씁니다)
+      var SG_FILTER_KEYS = ["cat", "type", "trainer"];
+      var sgFilterState = { cat: "전체", type: "전체", trainer: "all" };
+      var sgFilterDD = {};
       function readFilters() {
-        var selCat = document.getElementById("sg-cat-filter");
-        var selType = document.getElementById("sg-type-filter");
-        var selTr = document.getElementById("sg-trainer-filter");
-        if (selCat) fCat = selCat.value;
-        if (selType) fType = selType.value;
-        if (selTr) fTr = selTr.value;
+        fCat = sgFilterState.cat; fType = sgFilterState.type; fTr = sgFilterState.trainer;
       }
-
-      // PC 알약 버튼 ↔ 모바일 선택 박스 상태 동기화 (옵션 목록은 select 한 곳에서만 관리)
-      var FILTER_IDS = { cat: "sg-cat-filter", type: "sg-type-filter", trainer: "sg-trainer-filter" };
+      function sgEsc(v) {
+        return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      // 항목 목록은 드롭다운 메뉴 한 곳에서만 관리합니다.
+      function sgFilterOptions(k) {
+        var menu = document.querySelector('.sg-dd-menu[data-for="' + k + '"]');
+        if (!menu) return [];
+        return Array.prototype.map.call(menu.querySelectorAll(".sg-dd-opt"), function (b) {
+          return { value: b.getAttribute("data-val"), label: b.getAttribute("data-label") || b.textContent };
+        });
+      }
+      function sgDdInit() {
+        SG_FILTER_KEYS.forEach(function (k) {
+          var dd = document.querySelector('.sg-dd[data-for="' + k + '"]');
+          if (!dd) return;
+          sgFilterDD[k] = { dd: dd, btn: dd.querySelector(".sg-dd-btn"),
+                            txt: dd.querySelector(".sg-dd-txt"), menu: dd.querySelector(".sg-dd-menu") };
+        });
+      }
+      function sgDdCloseAll() {
+        SG_FILTER_KEYS.forEach(function (k) {
+          var o = sgFilterDD[k];
+          if (!o) return;
+          o.dd.classList.remove("is-open");
+          o.btn.setAttribute("aria-expanded", "false");
+        });
+      }
+      function sgDdOpen(k, focusOption) {
+        sgDdCloseAll();
+        var o = sgFilterDD[k];
+        if (!o) return;
+        o.dd.classList.add("is-open");
+        o.btn.setAttribute("aria-expanded", "true");
+        if (focusOption) {
+          var cur = o.menu.querySelector('.sg-dd-opt[aria-selected="true"]') || o.menu.querySelector(".sg-dd-opt");
+          if (cur) cur.focus();
+        }
+      }
       function buildFilterPills() {
-        Object.keys(FILTER_IDS).forEach(function(k) {
-          var sel = document.getElementById(FILTER_IDS[k]);
+        SG_FILTER_KEYS.forEach(function (k) {
           var wrap = document.querySelector('.sg-pills[data-for="' + k + '"]');
-          if (!sel || !wrap) return;
-          wrap.innerHTML = Array.prototype.map.call(sel.options, function(o) {
-            return '<button type="button" class="sg-pill" data-filter="' + k + '" data-val="' + String(o.value).replace(/"/g, "&quot;") + '">' + (o.getAttribute("data-label") || o.textContent) + '</button>';
+          if (!wrap) return;
+          wrap.innerHTML = sgFilterOptions(k).map(function (o) {
+            return '<button type="button" class="sg-pill" data-filter="' + k + '" data-val="' + sgEsc(o.value) + '">' + sgEsc(o.label) + '</button>';
           }).join("");
         });
       }
       function syncFilterPills() {
-        Object.keys(FILTER_IDS).forEach(function(k) {
-          var sel = document.getElementById(FILTER_IDS[k]);
-          if (!sel) return;
-          Array.prototype.forEach.call(document.querySelectorAll('.sg-pill[data-filter="' + k + '"]'), function(b) {
-            if (b.getAttribute("data-val") === sel.value) b.classList.add("is-on");
+        SG_FILTER_KEYS.forEach(function (k) {
+          Array.prototype.forEach.call(document.querySelectorAll('.sg-pill[data-filter="' + k + '"]'), function (b) {
+            if (b.getAttribute("data-val") === sgFilterState[k]) b.classList.add("is-on");
             else b.classList.remove("is-on");
           });
         });
       }
-      Array.prototype.forEach.call(document.querySelectorAll(".sg-pills"), function(wrap) {
-        wrap.addEventListener("click", function(e) {
-          var b = e.target && e.target.closest ? e.target.closest(".sg-pill") : null;
+      function syncFilterDropdown() {
+        SG_FILTER_KEYS.forEach(function (k) {
+          var o = sgFilterDD[k];
+          if (!o) return;
+          var cur = sgFilterState[k], label = "";
+          Array.prototype.forEach.call(o.menu.querySelectorAll(".sg-dd-opt"), function (b) {
+            var on = b.getAttribute("data-val") === cur;
+            b.setAttribute("aria-selected", on ? "true" : "false");
+            b.tabIndex = on ? 0 : -1;
+            if (on) label = b.textContent;
+          });
+          if (o.txt) o.txt.textContent = label;
+          o.btn.setAttribute("title", label);
+        });
+      }
+      function sgApplyFilter(k, val) {
+        if (!k || val == null) return;
+        sgFilterState[k] = val;
+        readFilters(); syncFilterPills(); syncFilterDropdown();
+        sgDdCloseAll();
+        shownReviews = REVIEW_PAGE_SIZE; renderReviews();
+      }
+      sgDdInit();
+      SG_FILTER_KEYS.forEach(function (k) {
+        var o = sgFilterDD[k];
+        if (!o) return;
+        o.btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (o.dd.classList.contains("is-open")) sgDdCloseAll();
+          else sgDdOpen(k, false);
+        });
+        o.btn.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sgDdOpen(k, true); }
+        });
+        o.menu.addEventListener("click", function (e) {
+          var b = e.target && e.target.closest ? e.target.closest(".sg-dd-opt") : null;
           if (!b) return;
-          var sel = document.getElementById(FILTER_IDS[b.getAttribute("data-filter")]);
-          if (!sel) return;
-          sel.value = b.getAttribute("data-val");
-          readFilters(); syncFilterPills(); shownReviews = REVIEW_PAGE_SIZE; renderReviews();
+          sgApplyFilter(k, b.getAttribute("data-val"));
+          o.btn.focus();
+        });
+        o.menu.addEventListener("keydown", function (e) {
+          var items = Array.prototype.slice.call(o.menu.querySelectorAll(".sg-dd-opt"));
+          var i = items.indexOf(document.activeElement);
+          if (e.key === "ArrowDown") { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
+          else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+          else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+          else if (e.key === "Escape") { e.preventDefault(); sgDdCloseAll(); o.btn.focus(); }
         });
       });
-      buildFilterPills(); syncFilterPills();
+      // 바깥 영역 클릭·ESC로 닫기
+      document.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest(".sg-dd")) return;
+        sgDdCloseAll();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        var open = document.querySelector(".sg-dd.is-open");
+        if (!open) return;
+        sgDdCloseAll();
+        var btn = open.querySelector(".sg-dd-btn");
+        if (btn) btn.focus();
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".sg-pills"), function (wrap) {
+        wrap.addEventListener("click", function (e) {
+          var b = e.target && e.target.closest ? e.target.closest(".sg-pill") : null;
+          if (!b) return;
+          sgApplyFilter(b.getAttribute("data-filter"), b.getAttribute("data-val"));
+        });
+      });
+      buildFilterPills(); syncFilterPills(); syncFilterDropdown();
 
       // 화면에 넣는 값은 모두 escape 합니다(후기 원문은 시트·AI를 거치므로 HTML로 해석되면 안 됨)
       function sgEscape(v) {
@@ -2373,11 +2602,6 @@
         shownReviews = REVIEW_PAGE_SIZE;
         renderReviews();
       };
-
-      ["sg-cat-filter", "sg-type-filter", "sg-trainer-filter"].forEach(function(id){
-        var el = document.getElementById(id);
-        if (el) el.addEventListener("change", function(){ readFilters(); syncFilterPills(); shownReviews = REVIEW_PAGE_SIZE; renderReviews(); });
-      });
 
       if (cfg.API_URL) {
         fetch(cfg.API_URL + "?branch=" + encodeURIComponent(BRANCH))
