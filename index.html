@@ -1092,7 +1092,9 @@
     }
     .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
     .sg-fbtn.is-on { background: #0F172A; color: #fff; border-color: #0F172A; }
-    .sg-rev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    /* 2026-12-16 정영록 님 요청: PC 2열 그리드에서 한 카드의 `전체 후기 보기`를 펼쳤을 때 같은 행의 옆 카드까지
+       높이가 늘어나 빈 여백이 생기고 하단 버튼(📊 인바디 등)이 바닥으로 밀리지 않도록 align-items:start. */
+    .sg-rev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
     @media (max-width: 768px) { .sg-rev-grid { grid-template-columns: 1fr; } }
     .sg-rcard { border: 1px solid #e2e8f0; border-radius: 18px; background: #F8FAFC; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .sg-rcard-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 10px; font-size: 11px; }
