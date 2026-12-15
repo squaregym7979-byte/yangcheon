@@ -1183,19 +1183,20 @@
   .sg-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
   .sg-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;}
   .sg-thumb:hover{border-color:#0F172A;}
-  /* 인증샷(사진 전부) + 유튜브 썸네일: 카드 겉면에 나란히 (2026-12-15) */
+  /* 인증샷(사진 전부) + 유튜브 썸네일: 원본 비율 그대로, 높이 112px 고정·폭 자동 (2026-12-15 오후 기준)
+     — 늘리거나 자르지 않습니다(object-fit:contain). 세로 긴 사진은 좁게, 가로 긴 사진은 넓게 들어갑니다. */
   .sg-shots{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-bottom:10px;}
-  .sg-shot{width:112px;height:112px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;
-    box-shadow:0 1px 3px rgba(15,23,42,.07);transition:border-color .15s ease,transform .15s ease;}
+  .sg-shot{display:block;height:112px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;border:1px solid #e2e8f0;
+    background:#fff;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.07);transition:border-color .15s ease,transform .15s ease;}
   .sg-shot:hover{border-color:#0F172A;transform:translateY(-1px);}
-  .sg-vthumb{position:relative;display:block;flex:0 0 auto;width:112px;height:112px;padding:0;border:1px solid #e2e8f0;border-radius:10px;
-    overflow:hidden;background:#0F172A;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.07);}
-  .sg-vthumb img{display:block;width:100%;height:100%;object-fit:cover;}
-  .sg-vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(2,6,23,.12);}
-  .sg-vplay b{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;
-    background:rgba(15,23,42,.66);color:#fff;font-size:15px;line-height:1;padding-left:3px;box-shadow:0 2px 8px rgba(2,6,23,.45);}
-  .sg-vthumb:hover .sg-vplay b{background:rgba(15,23,42,.82);}
-  @media (max-width:480px){ .sg-shot,.sg-vthumb{width:96px;height:96px;} }
+  .sg-vthumb{position:relative;display:block;flex:0 0 auto;height:112px;width:auto;max-width:100%;padding:0;border:1px solid #e2e8f0;
+    border-radius:10px;overflow:hidden;background:#0F172A;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.07);}
+  .sg-vthumb img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;}
+  .sg-vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(2,6,23,.10);}
+  .sg-vplay b{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;
+    background:rgba(15,23,42,.62);color:#fff;font-size:13px;line-height:1;padding-left:2px;box-shadow:0 2px 8px rgba(2,6,23,.45);}
+  .sg-vthumb:hover .sg-vplay b{background:rgba(15,23,42,.80);}
+  @media (max-width:480px){ .sg-shots{gap:6px;} }
   /* ⑦ 유튜브 후기 영상: 카드 안에서 바로 재생 (가로 16:9 · 쇼츠는 세로 9:16) */
   .sg-yt{position:relative;width:100%;margin:2px 0 10px;border-radius:12px;overflow:hidden;background:#0F172A;border:1px solid #e2e8f0;}
   .sg-yt iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;}
