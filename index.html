@@ -649,7 +649,6 @@
   .hero h1 .thin{display:block;margin-top:9px;font-size:.5em;font-weight:700;color:#CBD5E1;letter-spacing:-.02em;line-height:1.5;}
   .hero .lead{margin:14px 0 0;max-width:600px;font-size:clamp(13.5px,1.3vw,15.5px);line-height:1.72;color:#CBD5E1;}
   .hero .lead strong{color:#fff;font-weight:700;}
-  .hero-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     padding:13px 20px;border-radius:11px;font-size:14px;font-weight:800;
@@ -665,7 +664,7 @@
   .btn-ghost:hover{background:rgba(255,255,255,.15);}
   .hero-stats{
     position:relative;display:grid;grid-template-columns:repeat(4,1fr);
-    border-top:1px solid rgba(255,255,255,.13);margin-top:clamp(18px,2.4vw,28px);
+    border-top:1px solid rgba(255,255,255,.13);margin-top:clamp(22px,2.8vw,34px);
   }
   .hero-stats .hs{padding:14px 12px 2px;border-left:1px solid rgba(255,255,255,.13);}
   .hero-stats .hs:first-child{border-left:0;padding-left:0;}
@@ -988,7 +987,6 @@
     .hero-stats{grid-template-columns:repeat(2,1fr);}
     .hero-stats .hs:nth-child(odd){border-left:0;padding-left:0;}
     .hero-stats .hs:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.13);}
-    .hero-btns .btn{flex:1 1 44%;padding:12px 10px;font-size:13px;}
     .hero-bg{background-position:center 55%;}
     .hero-bg::after{background:linear-gradient(178deg,rgba(9,14,26,.975) 0%,rgba(10,16,30,.95) 55%,rgba(10,16,30,.91) 100%);}
     details.faq summary{padding:14px 42px 14px 14px;font-size:14px;}
@@ -1115,15 +1113,6 @@
     .panel .btn-naver:hover, .panel .btn-kakao:hover, .panel .btn-insta:hover {
       background: #F8FAFC !important;
       border-color: #0F172A !important;
-    }
-    /* 상단 히어로(어두운 배경 사진) 버튼은 전화 버튼과 같이 흰 글자로 */
-    .panel .hero .btn-naver, .panel .hero .btn-kakao, .panel .hero .btn-insta {
-      color: #FFFFFF !important;
-      border-color: rgba(255,255,255,0.35) !important;
-    }
-    .panel .hero .btn-naver:hover, .panel .hero .btn-kakao:hover, .panel .hero .btn-insta:hover {
-      background: rgba(255,255,255,0.10) !important;
-      border-color: rgba(255,255,255,0.70) !important;
     }
     /* 방문 상담 카드(어두운 배경) 버튼도 전화 버튼과 같이 흰 글자로 */
     .panel .cta-card .btn-naver, .panel .cta-card .btn-kakao, .panel .cta-card .btn-insta {
@@ -1342,11 +1331,6 @@
             양천향교역 6번 출구에서 135m, 파리바게트 옆 대룡드림타워 1차 지하1층이라 <strong>퇴근길에도 들르기 좋고</strong>,
             <strong>건물 주차장을 3시간 무료</strong>로 이용하실 수 있습니다.
           </p>
-          <div class="hero-btns">
-            <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/649268" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 예약 · 상담</span></a>
-            <a class="btn btn-insta" href="https://www.instagram.com/squaregym_yangcheon" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg><span>인스타그램</span></a>
-            <a class="btn btn-ghost" href="tel:0263470251"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.59a1 1 0 0 1-.25 1.01l-2.2 2.19z"/></svg><span>전화 02-6347-0251</span></a>
-          </div>
           <div class="hero-stats">
             <div class="hs"><b>약 250<small>평</small></b><span>웨이트·유산소·요가 GX 스튜디오</span></div>
             <div class="hs"><b>3<small>시간</small></b><span>건물 내 주차 무료</span></div>
