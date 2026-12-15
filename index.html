@@ -1106,7 +1106,7 @@
     .sg-slider { position: relative; }
     .sg-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 12px; background: #F8FAFC; border: 1px solid #e2e8f0; transition: height .18s ease; }
     .sg-track::-webkit-scrollbar { display: none; }
-    .sg-slide { flex: 0 0 100%; min-width: 100%; min-height: 120px; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
+    .sg-slide { flex: 0 0 100%; min-width: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
     .sg-slide img { display: block; width: auto; height: auto; max-width: 100%; max-height: 56vh; object-fit: contain; border-radius: 8px; }
     .sg-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.94); color: #0F172A; font-size: 18px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,.22); z-index: 2; }
     .sg-nav.sg-prev { left: 8px; }
@@ -2354,10 +2354,10 @@
       function sgSlideFit() {
         var tr = sgSlideTrack();
         if (!tr || !tr.children.length) { return; }
-        var img = tr.children[sgSlideCur()].querySelector("img");
-        if (!img || !img.complete || !img.naturalHeight) { return; }
-        var h = img.getBoundingClientRect().height;
-        if (h > 0) { tr.style.height = Math.round(h + 16) + "px"; }
+        var slide = tr.children[sgSlideCur()];
+        var img = slide ? slide.querySelector("img") : null;
+        var h = (img && img.complete && img.naturalHeight) ? img.getBoundingClientRect().height : 0;
+        tr.style.height = Math.round((h > 0 ? h : 160) + 16) + "px";
       }
       function sgSlideTo(i) {
         var tr = sgSlideTrack();
