@@ -490,7 +490,7 @@
       "name": "트레이너는 몇 명이고, 어떤 자격을 가지고 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "현재 7명(케이·써니·신트·지나·요한·웅·윤)이 근무하며, 모두 생활체육지도사·퍼스널트레이닝 등 국가공인·공인 민간 자격을 보유하고 있습니다. 케이·신트 트레이너는 피지크 대회 1위 경력이 있고(신트 트레이너는 PCA KOREA PRO 카드 보유), 써니 트레이너는 STOTT 필라테스 국제 자격을, 지나 트레이너는 FISAF KOREA·IPF KOREA 1급 자격을, 윤 트레이너는 복싱 선수 출신(지도 5년) 경력을 갖고 있습니다. 트레이너별 자격·경력은 아래 트레이너 카드에서 확인하실 수 있습니다."
+        "text": "현재 7명(케이·써니·신트·지나·요한·웅·윤)이 근무하며, 모두 생활체육지도사·퍼스널트레이닝 등 국가공인·공인 민간 자격을 보유하고 있습니다. 케이·신트 트레이너는 피지크 대회 1위 경력이 있고(신트 트레이너는 PCA KOREA PRO 카드 보유), 써니 트레이너는 STOTT 필라테스 국제 자격을, 지나 트레이너는 FISAF KOREA·IPF KOREA 1급 자격을, 윤 트레이너는 복싱 선수 출신(지도 5년) 경력을 갖고 있습니다. 트레이너별 자격·경력은 아래 트레이너 카드에서 확인하실 수 있습니다. 호칭은 이름 뒤에 ‘쌤’을 붙여 케이쌤·써니쌤·신트쌤·지나쌤·요한쌤·웅쌤·윤쌤이며, 지정 상담 때 원하는 호칭으로 요청하실 수 있습니다."
       }
     },
     {
@@ -894,6 +894,10 @@
   .tr-name a.tr-name-link:hover,.tr-name a.tr-name-link:focus-visible{color:var(--gold);border-bottom-color:#FCD34D;}
   .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
   .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
+  /* 2026-12-15 정영록 님 요청: 트레이너 카드 아카이브 후기 건수 배지 (0건은 표시하지 않음) */
+  .tr-rev{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin:8px 0 0;padding:3px 9px;
+    border-radius:999px;background:#ECFDF5;border:1px solid #BBF7D0;color:#047857;font-size:10.5px;
+    font-weight:800;letter-spacing:.01em;line-height:1.35;white-space:nowrap;}
   /* ── 트레이너 카드: 네이버 블로그 후기·리뷰 근거 (2026-12-15 복원) ── */
   .tr-blog{margin:2px 0 12px;padding:10px 11px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0;}
   .tr-blog-h{display:flex;align-items:center;gap:5px;margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#166534;}
@@ -1500,7 +1504,7 @@
       <div class="phead">
         <span class="eyebrow">Verified Trainers · 7 Coaches</span>
         <h2 class="sec" id="trainers-title">국가공인 자격을 갖춘 트레이너 7인 · 목적별 1:1 매칭</h2>
-        <p class="sec-sub">직급 구분 없이 1:1 전담 코칭을 진행합니다. 트레이너 이름을 누르면 상세 프로필 사진과 예약이 담긴 개인 명함이 열립니다.</p>
+        <p class="sec-sub">직급 구분 없이 1:1 전담 코칭을 진행합니다. 트레이너 이름을 누르면 상세 프로필 사진과 예약이 담긴 개인 명함이 열립니다. 이름 뒤에 ‘쌤’을 붙인 호칭(케이쌤·써니쌤·신트쌤·지나쌤·요한쌤·웅쌤·윤쌤)으로도 부르며, 카드에는 시트 아카이브 후기 건수가 많은 순으로 표시됩니다.</p>
       </div>
 
       
@@ -1508,7 +1512,7 @@
         <article class="tr-card" id="tr-kai">
           <div class="tr-body">
             <span class="tr-goal">다이어트 · 식단</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc3k7n19" aria-label="케이 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_kai')">케이 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc3k7n19" aria-label="케이 트레이너 (케이쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_kai')">케이 트레이너 (케이쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">생활 패턴에 맞춘 식단과 디테일한 자세 지도</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1535,7 +1539,7 @@
         <article class="tr-card" id="tr-sunny">
           <div class="tr-body">
             <span class="tr-goal">필라테스 · 여성</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc8s4m28" aria-label="써니 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_sunny')">써니 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc8s4m28" aria-label="써니 트레이너 (써니쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_sunny')">써니 트레이너 (써니쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">필라테스와 웨이트 트레이닝으로 더 건강하고, 더 아름답게</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>준비 중</em></p>
@@ -1547,7 +1551,7 @@
         <article class="tr-card" id="tr-shint">
           <div class="tr-body">
             <span class="tr-goal">근력 · 바디프로필</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc2t9r65" aria-label="신트 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_shint')">신트 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc2t9r65" aria-label="신트 트레이너 (신트쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_shint')">신트 트레이너 (신트쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">대회로 검증된 피지크 — 체형과 근력의 기본부터 차근차근</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1574,7 +1578,7 @@
         <article class="tr-card" id="tr-jina">
           <div class="tr-body">
             <span class="tr-goal">필라테스 · 여성</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc6j1p83" aria-label="지나 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_jina')">지나 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc6j1p83" aria-label="지나 트레이너 (지나쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_jina')">지나 트레이너 (지나쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">더 건강하고, 더 아름다운 몸과 마음을 위해</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>준비 중</em></p>
@@ -1586,7 +1590,7 @@
         <article class="tr-card" id="tr-yohan">
           <div class="tr-body">
             <span class="tr-goal">다이어트 · 식단</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc5y7w41" aria-label="요한 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yohan')">요한 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc5y7w41" aria-label="요한 트레이너 (요한쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yohan')">요한 트레이너 (요한쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">기본기 중심의 근력과 다이어트, TRX까지</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1613,7 +1617,7 @@
         <article class="tr-card" id="tr-ung">
           <div class="tr-body">
             <span class="tr-goal">재활 · 통증</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc9u3b54" aria-label="웅 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_ung')">웅 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc9u3b54" aria-label="웅 트레이너 (웅쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_ung')">웅 트레이너 (웅쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">재활 교육을 이수한 트레이너의 안전한 지도</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1640,7 +1644,7 @@
         <article class="tr-card" id="tr-yoon">
           <div class="tr-body">
             <span class="tr-goal">재활 · 통증</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc4n8k72" aria-label="윤 트레이너 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yoon')">윤 트레이너<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc4n8k72" aria-label="윤 트레이너 (윤쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yoon')">윤 트레이너 (윤쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
             <p class="tr-sum">복싱 선수 출신 — 체력과 통증 조절을 함께 잡는 수업</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1956,7 +1960,7 @@
         </details>
         <details class="faq" open>
           <summary><span class="q">Q16</span>트레이너는 몇 명이고, 어떤 자격을 가지고 있나요?</summary>
-          <div class="faq-a"><p>현재 7명(케이·써니·신트·지나·요한·웅·윤)이 근무하며, 모두 생활체육지도사·퍼스널트레이닝 등 국가공인·공인 민간 자격을 보유하고 있습니다. 케이·신트 트레이너는 피지크 대회 1위 경력이 있고(신트 트레이너는 PCA KOREA PRO 카드 보유), 써니 트레이너는 STOTT 필라테스 국제 자격을, 지나 트레이너는 FISAF KOREA·IPF KOREA 1급 자격을, 윤 트레이너는 복싱 선수 출신(지도 5년) 경력을 갖고 있습니다. 트레이너별 자격·경력은 아래 트레이너 카드에서 확인하실 수 있습니다.</p></div>
+          <div class="faq-a"><p>현재 7명(케이·써니·신트·지나·요한·웅·윤)이 근무하며, 모두 생활체육지도사·퍼스널트레이닝 등 국가공인·공인 민간 자격을 보유하고 있습니다. 케이·신트 트레이너는 피지크 대회 1위 경력이 있고(신트 트레이너는 PCA KOREA PRO 카드 보유), 써니 트레이너는 STOTT 필라테스 국제 자격을, 지나 트레이너는 FISAF KOREA·IPF KOREA 1급 자격을, 윤 트레이너는 복싱 선수 출신(지도 5년) 경력을 갖고 있습니다. 트레이너별 자격·경력은 아래 트레이너 카드에서 확인하실 수 있습니다. 호칭은 이름 뒤에 ‘쌤’을 붙여 케이쌤·써니쌤·신트쌤·지나쌤·요한쌤·웅쌤·윤쌤이며, 지정 상담 때 원하는 호칭으로 요청하실 수 있습니다.</p></div>
         </details>
         <details class="faq" open>
           <summary><span class="q">Q17</span>재활·체형교정이 필요한데 어느 트레이너에게 상담받으면 되나요?</summary>
@@ -2434,6 +2438,129 @@
       });
       buildFilterPills(); syncFilterPills(); syncFilterDropdown();
 
+      // ── 아카이브 후기 건수 순 정렬·건수 표시 (2026-12-15 정영록 님 요청) ──
+      // 시트 공개 후기를 불러오면 ① 02 트레이너 카드 순서 ② 트레이너 필터(.sg-dd) 목록 순서를
+      // 후기 건수 내림차순으로 바꾸고(동점은 기존 순서 유지), 카드·필터 항목에 건수를 표시합니다.
+      // 후기의 trainer_id를 1순위로 쓰고, 없으면 trainer_name/`trainer` 값을 이름·별칭으로 맞춥니다.
+      var SG_TRAINER_ALIAS = {
+        ds_rio: ["리오", "RIO"], ds_allen: ["앨런", "알렌", "ALLEN"], ds_dean: ["딘", "DEAN"],
+        ds_mark: ["마크", "MARK"], ds_ho: ["호", "HO"], ds_jin: ["진", "JIN"],
+        yc_kai: ["케이", "KAI"], yc_sunny: ["써니", "서니", "SUNNY"], yc_shint: ["신트", "SHINT"],
+        yc_jina: ["지나", "JINA"], yc_yohan: ["요한", "YOHAN"], yc_ung: ["웅", "UNG"], yc_yoon: ["윤", "YOON"],
+        js_jena: ["제나", "JENA"], js_kkang: ["깡", "KKANG"], js_logan: ["로건", "LOGAN"],
+        js_ruma: ["루마", "RUMA"],
+        gj_jun: ["준", "쥰", "JUN"], gj_woody: ["우디", "WOODY"], gj_yang: ["양민석", "YANG"],
+        gj_louis: ["루이", "루이스", "LOUIS"], gj_paul: ["폴", "PAUL"], gj_eric: ["에릭", "ERIC"],
+        gj_sol: ["솔", "SOL"], gj_joo: ["주", "쥬", "JOO"]
+      };
+      function sgNormTrainerName(v) {
+        return String(v == null ? "" : v)
+          .replace(/\(.*?\)/g, "")
+          .replace(/트레이너|쌤|샘|코치|선생님/g, "")
+          .replace(/[\s·._-]/g, "")
+          .toUpperCase();
+      }
+      function sgReviewTrainerId(r) {
+        r = r || {};
+        var id = String(r.trainer_id || "").trim();
+        if (id) return id;
+        var nm = sgNormTrainerName(r.trainer_name || r.trainer);
+        if (!nm) return "";
+        var found = "";
+        Object.keys(SG_TRAINER_ALIAS).some(function (k) {
+          var list = SG_TRAINER_ALIAS[k] || [];
+          for (var i = 0; i < list.length; i++) {
+            if (sgNormTrainerName(list[i]) === nm) { found = k; return true; }
+          }
+          return false;
+        });
+        return found;
+      }
+      function sgCardTrainerId(card) {
+        var a = card.querySelector("a.tr-name-link");
+        var href = a ? (a.getAttribute("href") || "") : "";
+        var m = href.match(/[?&]slug=([^&]+)/);
+        var slug = m ? decodeURIComponent(m[1]) : "";
+        var list = cfg.FALLBACK_TRAINERS || [];
+        for (var i = 0; i < list.length; i++) {
+          if (slug && list[i].card_slug === slug) return list[i].trainer_id;
+        }
+        var cid = String(card.id || "").replace(/^trainer-/, "").replace(/^tr-/, "");
+        var found = "";
+        Object.keys(SG_TRAINER_ALIAS).some(function (k) {
+          if (cid && (k === cid || k.split("_").pop() === cid)) { found = k; return true; }
+          return false;
+        });
+        return found;
+      }
+      function sgArchiveCounts(list) {
+        var counts = {};
+        (list || []).forEach(function (r) {
+          var id = sgReviewTrainerId(r);
+          if (id) counts[id] = (counts[id] || 0) + 1;
+        });
+        return counts;
+      }
+      // ① 트레이너 카드: 후기 건수 배지 + 건수 내림차순 정렬
+      function sgSortTrainerCards(counts) {
+        var grid = document.querySelector("#trainers .tr-grid");
+        if (!grid) return;
+        var cards = Array.prototype.slice.call(grid.querySelectorAll(".tr-card"));
+        cards.forEach(function (card, i) {
+          var n = counts[sgCardTrainerId(card)] || 0;
+          if (!card.getAttribute("data-tr-order")) card.setAttribute("data-tr-order", String(i + 1));
+          card.setAttribute("data-tr-count", String(n));
+          var badge = card.querySelector(".tr-rev");
+          if (n > 0) {
+            if (!badge) {
+              badge = document.createElement("span");
+              badge.className = "tr-rev";
+              var host = card.querySelector(".tr-sum") || card.querySelector(".tr-name");
+              if (host && host.parentNode) host.parentNode.insertBefore(badge, host.nextSibling);
+              else (card.querySelector(".tr-body") || card).appendChild(badge);
+            }
+            badge.textContent = "아카이브 후기 " + n + "건";
+          } else if (badge && badge.parentNode) {
+            badge.parentNode.removeChild(badge);
+          }
+        });
+        cards.sort(function (a, b) {
+          var d = (parseInt(b.getAttribute("data-tr-count"), 10) || 0) - (parseInt(a.getAttribute("data-tr-count"), 10) || 0);
+          if (d) return d;
+          return (parseInt(a.getAttribute("data-tr-order"), 10) || 0) - (parseInt(b.getAttribute("data-tr-order"), 10) || 0);
+        });
+        cards.forEach(function (c) { grid.appendChild(c); });
+      }
+      // ② 트레이너 필터: 항목에 건수 표시 + 건수 내림차순 정렬 ('전체'는 맨 위 고정)
+      function sgSortTrainerOptions(counts) {
+        var menu = document.querySelector('.sg-dd-menu[data-for="trainer"]');
+        if (!menu) return;
+        var opts = Array.prototype.slice.call(menu.querySelectorAll(".sg-dd-opt"));
+        var first = [], rest = [];
+        opts.forEach(function (b, i) {
+          if (!b.getAttribute("data-base")) b.setAttribute("data-base", String(b.textContent).trim());
+          b.setAttribute("data-tr-order", String(i + 1));
+          if (b.getAttribute("data-val") === "all") first.push(b); else rest.push(b);
+        });
+        rest.forEach(function (b) {
+          var n = counts[b.getAttribute("data-val")] || 0;
+          b.setAttribute("data-tr-count", String(n));
+          b.textContent = b.getAttribute("data-base") + (n > 0 ? " (" + n + ")" : "");
+        });
+        rest.sort(function (a, b) {
+          var d = (parseInt(b.getAttribute("data-tr-count"), 10) || 0) - (parseInt(a.getAttribute("data-tr-count"), 10) || 0);
+          if (d) return d;
+          return (parseInt(a.getAttribute("data-tr-order"), 10) || 0) - (parseInt(b.getAttribute("data-tr-order"), 10) || 0);
+        });
+        first.concat(rest).forEach(function (b) { menu.appendChild(b); });
+      }
+      function sgApplyArchiveCounts(list) {
+        var counts = sgArchiveCounts(list);
+        sgSortTrainerCards(counts);
+        sgSortTrainerOptions(counts);
+        buildFilterPills(); syncFilterPills(); syncFilterDropdown();
+      }
+
       // 화면에 넣는 값은 모두 escape 합니다(후기 원문은 시트·AI를 거치므로 HTML로 해석되면 안 됨)
       function sgEscape(v) {
         return String(v == null ? "" : v)
@@ -2618,15 +2745,21 @@
       window.sgSetReviews = function (list) {
         allReviews = Array.isArray(list) ? list : [];
         shownReviews = REVIEW_PAGE_SIZE;
+        sgApplyArchiveCounts(allReviews);   // 모의 데이터로 확인할 때도 건수 순 정렬·표시
         renderReviews();
       };
 
       if (cfg.API_URL) {
         fetch(cfg.API_URL + "?branch=" + encodeURIComponent(BRANCH))
           .then(function(r){ return r.json(); })
-          .then(function(j){ if (j.ok && Array.isArray(j.reviews)) allReviews = j.reviews; renderReviews(); })
-          .catch(function(){ renderReviews(); });
+          .then(function(j){
+            if (j.ok && Array.isArray(j.reviews)) allReviews = j.reviews;
+            sgApplyArchiveCounts(allReviews);   // 후기 건수 순 카드·필터 정렬 + 건수 표시
+            renderReviews();
+          })
+          .catch(function(){ sgApplyArchiveCounts([]); renderReviews(); });
       } else {
+        sgApplyArchiveCounts([]);
         renderReviews();
       }    })();
   </script>
