@@ -878,7 +878,7 @@
   .brand-btn.insta .b-ic{color:#F472B6;}
   .brand-btn.maps .b-ic{color:#EA4335;overflow:visible;transform:scale(1.13);}
   /* 2026-12-16: 오시는 길 — 네이버지도 길찾기 · 카카오맵 · 구글지도 3개 버튼 */
-  .map-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px;}
+  .map-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 0;}
   .map-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;text-align:center;
     padding:12px 10px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.25;
@@ -2055,6 +2055,11 @@
             <span class="st-desc">도로 거리 약 2.7km · 양천로 경유</span>
           </div>
         </div>
+        <div class="map-links" role="navigation" aria-label="스퀘어짐 양천향교점 지도 길찾기">
+          <a class="map-btn navermap" href="https://map.naver.com/p/directions/-/126.8411801,37.5666298,%EC%8A%A4%ED%80%98%EC%96%B4%EC%A7%90%20%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%EC%A0%90,,/place/1654057593" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버지도 길찾기</span></a>
+          <a class="map-btn kakaomap" href="https://map.kakao.com/link/to/%EC%8A%A4%ED%80%98%EC%96%B4%EC%A7%90%20%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%EC%A0%90,37.5666298,126.8411801" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.477 3 2 6.518 2 10.857c0 2.79 1.858 5.24 4.66 6.627-.154.557-.99 3.585-1.028 3.748 0 0-.02.172.091.238.112.067.243.015.243.015.32-.045 3.708-2.426 4.294-2.838.562.081 1.144.124 1.74.124 5.523 0 10-3.518 10-7.914C22 6.518 17.523 3 12 3z"/></svg><span>카카오맵</span></a>
+          <a class="map-btn gmap" href="https://maps.google.com/?cid=13270724963887140454" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 92.3 132.3" aria-hidden="true" focusable="false"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg><span>구글지도</span></a>
+        </div>
       </div>
 
       <div class="visit-grid">
@@ -2097,12 +2102,6 @@
           </div>
         </div>
 
-      </div>
-
-      <div class="map-links" role="navigation" aria-label="스퀘어짐 양천향교점 지도 길찾기">
-        <a class="map-btn navermap" href="https://map.naver.com/p/directions/-/126.8411801,37.5666298,%EC%8A%A4%ED%80%98%EC%96%B4%EC%A7%90%20%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%EC%A0%90,,/place/1654057593" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버지도 길찾기</span></a>
-        <a class="map-btn kakaomap" href="https://map.kakao.com/link/to/%EC%8A%A4%ED%80%98%EC%96%B4%EC%A7%90%20%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%EC%A0%90,37.5666298,126.8411801" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.477 3 2 6.518 2 10.857c0 2.79 1.858 5.24 4.66 6.627-.154.557-.99 3.585-1.028 3.748 0 0-.02.172.091.238.112.067.243.015.243.015.32-.045 3.708-2.426 4.294-2.838.562.081 1.144.124 1.74.124 5.523 0 10-3.518 10-7.914C22 6.518 17.523 3 12 3z"/></svg><span>카카오맵</span></a>
-        <a class="map-btn gmap" href="https://maps.google.com/?cid=13270724963887140454" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 92.3 132.3" aria-hidden="true" focusable="false"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg><span>구글지도</span></a>
       </div>
 
       <div class="brand-links" role="navigation" aria-label="스퀘어짐 양천향교점 공식 채널 바로가기 (네이버 플레이스 · 네이버 블로그 · 인스타그램)">
@@ -2790,6 +2789,34 @@
         // 구글 드라이브 주소(마크다운·file/d·uc?id 혼용)는 lh3 주소로 바꿔 이미지가 깨지지 않게 합니다.
         return list.map(sgImgUrl).filter(Boolean);
       }
+      // 2026-12-16 정영록(@jungyeonglog3) 님 요청: 후기 카드 담당 트레이너 초록 배지에 `○○쌤` 호칭 병기.
+      //   이름·호칭은 config.js FALLBACK_TRAINERS의 name_title·nickname을 기준으로 하고(트레이너 카드 제목과 같은 표기),
+      //   config에 없는(과거 트레이너 등) 후기는 시트 trainer_name에서 이름·호칭을 뽑아 씁니다.
+      //   ※ 후기 트레이너 필터 드롭다운(.sg-dd)은 모바일 3열 폭 때문에 `○○ 트레이너` 짧은 표기를 그대로 둡니다.
+      function sgTrainerDisp(r) {
+        r = r || {};
+        var id = sgReviewTrainerId(r);
+        var list = (cfg && cfg.FALLBACK_TRAINERS) || [];
+        var title = "", nick = "", i;
+        for (i = 0; i < list.length; i++) {
+          if (id && list[i].trainer_id === id) {
+            title = String(list[i].name_title || "").replace(/\s+/g, " ").trim();
+            nick = String(list[i].nickname || "").replace(/\s+/g, "").trim();
+            break;
+          }
+        }
+        if (!title) {
+          var raw = String(r.trainer_name || r.trainer || "").replace(/\s+/g, " ").trim();
+          var pm = raw.match(/\(([^)]+)\)/);
+          nick = pm ? pm[1].trim() : "";
+          title = raw.replace(/\([^)]*\)/g, "").replace(/트레이너|쌤|샘/g, "").trim();
+          if (title) title += " 트레이너";
+        }
+        var nm = title.replace(/\s*트레이너\s*$/, "").trim();
+        if (!nick) nick = nm ? nm + "쌤" : "";
+        return { title: title, nick: nick, label: title ? title + (nick ? " (" + nick + ")" : "") : "" };
+      }
+
       function reviewCardHtml(r) {
         var sum = reviewSummaryLines(r);
         var shots = [], btns = [];
@@ -2820,7 +2847,7 @@
         return '<article class="sg-rcard">' +
           '<div>' +
             '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + sgText(r.category) + '</span> <span class="sg-badge-amb">' + sgText(r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + sgEscape(sgDateKst(r.created_date)) + '</span></div>' +
-            '<div class="sg-rcard-who"><span class="sg-who-name">' + sgText(r.member_label) + '</span><button type="button" class="sg-tr-link" title="담당 트레이너 명함 보기" onclick="sgOpenCard(\'' + r.trainer_id + '\')"><b>담당</b> ' + sgText(r.trainer_name) + ' ↗</button></div>' +
+            '<div class="sg-rcard-who"><span class="sg-who-name">' + sgText(r.member_label) + '</span><button type="button" class="sg-tr-link" title="담당 트레이너 명함 보기" onclick="sgOpenCard(\'' + r.trainer_id + '\')"><b>담당</b> ' + sgText(sgTrainerDisp(r).label || r.trainer_name) + ' ↗</button></div>' +
             '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgText(r.headline) + '</h3>' +
             (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgText(line) + '</span></li>'; }).join('') + '</ul>' : '') +
             (shots.length ? '<div class="sg-shots">' + shots.join('') + '</div>' : '') +
