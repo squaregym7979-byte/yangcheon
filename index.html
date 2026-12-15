@@ -1165,6 +1165,11 @@
   .sg-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
   .sg-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;}
   .sg-thumb:hover{border-color:#0F172A;}
+  /* ⑦ 유튜브 후기 영상: 카드 안에서 바로 재생 (가로 16:9 · 쇼츠는 세로 9:16) */
+  .sg-yt{position:relative;width:100%;margin:2px 0 10px;border-radius:12px;overflow:hidden;background:#0F172A;border:1px solid #e2e8f0;}
+  .sg-yt iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;}
+  .sg-yt.is-short{max-width:260px;margin-left:auto;margin-right:auto;}
+  .sg-yt.is-short iframe{aspect-ratio:9/16;}
   .sg-rev-toggle{width:100%;margin-top:2px;padding:9px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;
     font-family:inherit;font-size:12px;font-weight:800;color:#0F172A;cursor:pointer;}
   .sg-rev-toggle:hover{background:#F1F5F9;border-color:#0F172A;}
@@ -2242,6 +2247,7 @@
         if (r.consent_diet && m.diet) tabs.push({ k: "diet", l: "🍽️ 식단" });
         if (r.consent_photo && m.photo) tabs.push({ k: "photo", l: "📸 비포·애프터" });
         if (r.consent_log && m.log) tabs.push({ k: "log", l: "📝 운동 일지" });
+        if (sgYoutubeId(r.youtube_url)) tabs.push({ k: "video", l: "▶ 유튜브 영상" });
         if (!tabs.length) return;
         var cur = tabs.some(function(t){ return t.k === tab; }) ? tab : tabs[0].k;
         var d = m[cur] || {};
@@ -2252,6 +2258,7 @@
           return '<button type="button" onclick="sgOpenMedia(\'' + rid + '\',\'' + t.k + '\')" class="sg-fbtn ' + (t.k === cur ? 'is-on' : '') + '">' + t.l + '</button>';
         }).join('') + '</div>';
         // 올린 사진을 모두 보여 줍니다(한 칸에 여러 장이면 순서대로)
+        if (cur === "video") h += sgYoutubeEmbedHtml(r);
         var imgs = (Array.isArray(d.images) && d.images.length) ? d.images : (d.image ? [d.image] : []);
         imgs.forEach(function (src) {
           h += '<img src="' + src + '" loading="lazy" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;" />';
@@ -2409,6 +2416,24 @@
         { k: "photo", l: "📸 비포·애프터" },
         { k: "log", l: "📝 운동 일지" }
       ];
+      // 유튜브 후기 영상: 주소에서 영상 ID만 뽑아 재생 iframe을 만듭니다(일반 watch·youtu.be·쇼츠·embed·live).
+      function sgYoutubeId(url) {
+        var s = String(url || "").trim();
+        if (!s) return "";
+        var m = s.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+        if (m) return m[1];
+        return /^[A-Za-z0-9_-]{11}$/.test(s) ? s : "";
+      }
+      function sgYoutubeEmbedHtml(r) {
+        if (!r) return "";
+        var id = sgYoutubeId(r.youtube_url);
+        if (!id) return "";
+        var short = /\/shorts\//i.test(String(r.youtube_url || ""));
+        return '<div class="sg-yt' + (short ? ' is-short' : '') + '">' +
+          '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0&amp;playsinline=1" title="' +
+          sgEscape((r.member_label || "회원") + " 후기 영상") + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+          '</div>';
+      }
       // 핵심 요약 2~3줄 — 새 후기는 summary, 예전 후기는 q1~q3를 사용합니다.
       function reviewSummaryLines(r) {
         var raw = (r.summary && r.summary.length) ? r.summary : [r.q1, r.q2, r.q3];
@@ -2440,6 +2465,7 @@
             '<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px;gap:8px;"><span>' + sgEscape(r.member_label) + '</span><button type="button" class="sg-tr-link" onclick="sgOpenCard(\'' + r.trainer_id + '\')">담당: ' + sgEscape(r.trainer_name) + ' ↗</button></div>' +
             '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgEscape(r.headline) + '</h3>' +
             (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgEscape(line) + '</span></li>'; }).join('') + '</ul>' : '') +
+            sgYoutubeEmbedHtml(r) +
             (thumbs.length ? '<div class="sg-thumbs">' + thumbs.join('') + '</div>' : '') +
             (hasReview
               ? '<button type="button" class="sg-rev-toggle" aria-expanded="false" aria-controls="sg-rv-' + r.id + '" onclick="sgToggleReview(\'' + r.id + '\', this)">전체 후기 보기 ▾</button>' +
