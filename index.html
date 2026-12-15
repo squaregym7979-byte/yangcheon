@@ -778,10 +778,6 @@
   tbody td:first-child{border-left:0;}
   tbody tr:last-child td{border-bottom:0;}
   td.time{font-weight:700;color:var(--ink);white-space:nowrap;background:#FCFDFE;font-variant-numeric:tabular-nums;}
-  /* 모바일 GX 시간표: 왼쪽 시간 열 고정, 요일 열만 가로 스크롤 */
-  .gx-table th:first-child,
-  .gx-table td:first-child{position:sticky;left:0;z-index:2;background:#FCFDFE;box-shadow:6px 0 8px -8px rgba(15,23,42,.45);}
-  .gx-table thead th:first-child{background:var(--line-soft);z-index:3;}
   td .yo{color:#B45309;font-weight:800;}
   .table-note{margin:10px 0 0;font-size:11.5px;color:#64748B;}
 
@@ -1172,19 +1168,6 @@
     .sg-sel{padding:6px 15px 6px 6px;font-size:10px;background-position:right 4px center;}
   }
 
-  /* ③ 모바일 맨 위로(^) 플로팅 버튼 — 하단 고정바 위 */
-  .sg-top{display:none;}
-  @media (max-width:1024px){
-    .sg-top{display:flex;position:fixed;right:14px;bottom:78px;z-index:998;width:42px;height:42px;
-      align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
-      border:1px solid rgba(255,255,255,.24);background:rgba(15,23,42,.88);color:#fff;
-      box-shadow:0 10px 24px -14px rgba(2,6,23,.9);
-      opacity:0;visibility:hidden;transform:translateY(6px);
-      transition:opacity .18s ease,transform .18s ease,visibility .18s ease;}
-    .sg-top.is-on{opacity:1;visibility:visible;transform:none;}
-    .sg-top:active{transform:translateY(1px);}
-  }
-
   /* ⑥ 후기 아카이브: 요약·사진·토글·더보기 */
   .sg-rcard-sum{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;margin-bottom:10px;list-style:none;}
   .sg-rcard-sum li{display:flex;gap:6px;font-size:12.5px;color:#334155;line-height:1.62;}
@@ -1244,39 +1227,42 @@
     .sg-dd-menu .sg-dd-opt{font-size:10.5px;}
   }
 
-  /* ② GX 외 모든 표 — 모바일 폭 맞춤(칸 비율 + 줄바꿈) */
+  /* ② 일반 표: 1열(구분) 폭을 좁혀 두 줄로 — 가운데 설명·오른쪽 가격 칸 여유 확보, 둥근 외곽선 1줄 마감 */
+  .table-wrap{overflow:hidden;border-radius:12px;background:#FFFFFF;}
+  .table-wrap>table{border-radius:inherit;}
+  .price-table th:first-child{width:15%;}
+  .price-table th:last-child{width:22%;}
+  .price-table th:first-child,.price-table th:last-child{white-space:normal;}
+  .price-table td.item{white-space:normal;word-break:keep-all;line-height:1.42;}
+  .price-table td.cost{line-height:1.42;}
+  .price-table th:first-child,.price-table td.item{padding-left:10px !important;padding-right:6px !important;}
   @media (max-width:640px){
-    .table-wrap{overflow-x:visible;}
     table{min-width:0;width:100%;table-layout:fixed;font-size:12px;}
     table caption{font-size:11px;}
     table th,table td{white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
     thead th{padding:8px 4px;font-size:11px;line-height:1.35;}
     tbody td{padding:8px 4px;line-height:1.5;}
     td.time{white-space:normal;}
-    .price-table th:first-child{width:30%;}
-    .price-table th:last-child{width:25%;}
-    .price-table td.item,.price-table td.detail,.price-table td.cost{padding-left:6px;padding-right:6px;}
-    .price-table td.item{white-space:normal;}
-    .price-table td.cost{white-space:normal;}
+    .price-table th:first-child{width:24%;}
+    .price-table th:last-child{width:27%;}
+    .price-table td.item,.price-table td.detail,.price-table td.cost{white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
+    .price-table th:first-child,.price-table td.item{padding-left:5px !important;padding-right:3px !important;font-size:11px;line-height:1.4;}
+    .price-table td.detail{padding-left:5px;padding-right:5px;font-size:11.5px;}
+    .price-table td.cost{padding-left:3px;padding-right:5px;font-size:11.5px;}
     .table-note{font-size:11px;}
   }
 
-  /* ③ GX 시간표 — 모바일 요일별 세로 목록 */
-  .gx-mobile{display:none;}
+  /* ③ GX 시간표: PC·모바일 같은 표 하나(가로 스크롤 없음) — 모바일은 시작 시간·짧은 이름으로 압축 */
+  .gx-table .gt-full{display:inline;}
+  .gx-table .gt-short{display:none;}
   @media (max-width:640px){
-    .gx-wrap{display:none;}
-    .gx-mobile{display:grid;gap:10px;margin:2px 0 12px;}
-    .gx-day{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
-    .gx-day-h{display:flex;align-items:center;gap:7px;margin:0;padding:9px 12px;background:var(--line-soft);
-      font-size:12.5px;font-weight:800;color:#0F172A;letter-spacing:-.01em;line-height:1.35;}
-    .gx-day-list{list-style:none;margin:0;padding:6px 12px 10px;}
-    .gx-slot{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line-soft);
-      font-size:12.5px;line-height:1.45;}
-    .gx-slot:last-child{border-bottom:0;}
-    .gx-t{flex:0 0 94px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;}
-    .gx-cls{flex:1 1 auto;min-width:0;color:#334155;}
-    .gx-cls .yo{color:#B45309;font-weight:800;}
-    .gx-empty{padding:8px 0 2px;font-size:12px;color:#94A3B8;}
+    .gx-table{table-layout:fixed;}
+    .gx-table th:first-child,.gx-table td:first-child{position:static;box-shadow:none;}
+    .gx-table thead th{padding:7px 1px;font-size:10.5px;}
+    .gx-table tbody td{padding:8px 1px;font-size:10.5px;line-height:1.3;}
+    .gx-table th:first-child,.gx-table td.time{width:20%;}
+    .gx-table .gt-full{display:none;}
+    .gx-table .gt-short{display:inline;}
   }
 </style>
 </head>
@@ -1519,7 +1505,7 @@
                 <span class="tr-blog-meta">2025.11.10 · 네이버 블로그 후기 원문</span>
               </li>
               </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1531,7 +1517,7 @@
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>준비 중</em></p>
               <p class="tr-blog-empty">아직 써니 트레이너의 개별 후기 글이 없습니다. 지점 공식 블로그의 회원 후기 모음에서 다른 트레이너 수업 후기를 확인하실 수 있습니다.</p>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55?categoryNo=21" target="_blank" rel="noopener noreferrer">지점 공식 블로그 회원 후기 보기 →</a>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55?categoryNo=21" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1559,7 +1545,7 @@
                 <span class="tr-blog-meta">2026.01.09 · 네이버 블로그 후기 원문</span>
               </li>
               </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1571,7 +1557,7 @@
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>준비 중</em></p>
               <p class="tr-blog-empty">아직 지나 트레이너의 개별 후기 글이 없습니다. 지점 공식 블로그의 회원 후기 모음에서 다른 트레이너 수업 후기를 확인하실 수 있습니다.</p>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55?categoryNo=21" target="_blank" rel="noopener noreferrer">지점 공식 블로그 회원 후기 보기 →</a>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55?categoryNo=21" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1599,7 +1585,7 @@
                 <span class="tr-blog-meta">2026.05.11 · 네이버 블로그 후기 원문</span>
               </li>
               </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1627,7 +1613,7 @@
                 <span class="tr-blog-meta">2025.12.08 · 네이버 블로그 후기 원문</span>
               </li>
               </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1655,7 +1641,7 @@
                 <span class="tr-blog-meta">2025.05.12 · 네이버 블로그 후기 원문</span>
               </li>
               </ul>
-              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 전체 보기 →</a>
+              <a class="tr-blog-all" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer">블로그 후기 보러가기 →</a>
             </div>
           </div>
         </article>
@@ -1672,7 +1658,7 @@
       <div class="phead sg-rev-head">
         <span class="eyebrow">Verified Member Reviews</span>
         <h2 class="sec" id="reviews-title">자체 회원 후기 아카이브</h2>
-        <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 양천향교점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
+        <p class="sec-sub">회원의 별도 서면 동의를 받아 실명·연락처 없이 비식별 처리한 스퀘어짐 양천향교점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
       </div>
       <div class="sg-rev-filters">
         <div class="sg-fgrp">
@@ -1814,37 +1800,37 @@
             </thead>
             <tbody>
               <tr>
-                <td class="item">헬스 회원권</td>
+                <td class="item">헬스<br />회원권</td>
                 <td class="detail">1개월 59,000원 · 3개월 150,000원 · 6개월 250,000원 · 12개월 330,000원 (운동복·락커 옵션 별도)</td>
                 <td class="cost">59,000 ~ 330,000원</td>
               </tr>
               <tr>
-                <td class="item">12월 PT 패키지</td>
+                <td class="item">12월 PT<br />패키지</td>
                 <td class="detail">1:1 정규 50분 PT 8회 + 헬스 회원권 2개월 (주 1회 인바디·주간 식단 기록·매 수업 운동 일지)</td>
                 <td class="cost">250,000원</td>
               </tr>
               <tr>
-                <td class="item">요가 GX 1개월</td>
+                <td class="item">요가 GX<br />1개월</td>
                 <td class="detail">주 2회(월 8회) 80,000원 · 주 3회(월 12회) 100,000원</td>
                 <td class="cost">80,000 ~ 100,000원</td>
               </tr>
               <tr>
-                <td class="item">요가 GX 3개월</td>
+                <td class="item">요가 GX<br />3개월</td>
                 <td class="detail">주 2회(24회) 150,000원 · 주 3회(36회) 190,000원</td>
                 <td class="cost">150,000 ~ 190,000원</td>
               </tr>
               <tr>
-                <td class="item">요가 + PT 결합 (12월 한정)</td>
+                <td class="item">요가 + PT<br />결합 (12월 한정)</td>
                 <td class="detail">요가 4회+PT 6회+회원권 2개월 250,000원 · 요가 12회+PT 6회+회원권 2개월 340,000원 · 요가 24회+PT 6회+회원권 2개월 390,000원</td>
                 <td class="cost">250,000 ~ 390,000원</td>
               </tr>
               <tr>
-                <td class="item">일일 체험권</td>
+                <td class="item">일일<br />체험권</td>
                 <td class="detail">정상가 20,000원 → <strong>네이버 영수증 리뷰 작성 시 9,900원</strong> (운동복·수건·샤워실 포함 · 2026.12.10~12.31)</td>
                 <td class="cost">9,900원 / 20,000원</td>
               </tr>
               <tr>
-                <td class="item">추가 옵션</td>
+                <td class="item">추가<br />옵션</td>
                 <td class="detail">운동복·수건 월 10,000원 · 개인 락커 월 10,000원 · 요가에 헬스 추가 1개월 30,000원(3개월 60,000원)</td>
                 <td class="cost">월 10,000원~</td>
               </tr>
@@ -1864,62 +1850,15 @@
               <tr><th scope="col">시간</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th></tr>
             </thead>
             <tbody>
-              <tr><td class="time">09:00</td><td><span class="yo">요가</span></td><td>신설 가능</td><td><span class="yo">요가</span></td><td>신설 가능</td><td><span class="yo">요가</span></td></tr>
-              <tr><td class="time">10:00</td><td>신설 가능</td><td><span class="yo">요가</span></td><td>신설 가능</td><td><span class="yo">요가</span></td><td>신설 가능</td></tr>
-              <tr><td class="time">19:30</td><td><span class="yo">요가</span></td><td>신설 가능</td><td><span class="yo">요가</span></td><td>신설 가능</td><td><span class="yo">요가</span></td></tr>
-              <tr><td class="time">20:40</td><td>신설 가능</td><td><span class="yo">요가</span></td><td>신설 가능</td><td><span class="yo">요가</span></td><td>신설 가능</td></tr>
+              <tr><td class="time">09:00</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td></tr>
+              <tr><td class="time">10:00</td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td></tr>
+              <tr><td class="time">19:30</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td></tr>
+              <tr><td class="time">20:40</td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td><td><span class="yo">요가</span></td><td title="신설 가능">신설</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="gx-mobile" role="list" aria-label="GX 시간표 요일별 안내">
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">월요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls">신설 가능</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls">신설 가능</span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">화요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls">신설 가능</span></li>
-            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls">신설 가능</span></li>
-            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">수요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls">신설 가능</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls">신설 가능</span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">목요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls">신설 가능</span></li>
-            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls">신설 가능</span></li>
-            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-          </ul>
-        </div>
-        <div class="gx-day" role="listitem">
-          <h4 class="gx-day-h">금요일</h4>
-          <ul class="gx-day-list">
-            <li class="gx-slot"><span class="gx-t">09:00</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">10:00</span><span class="gx-cls">신설 가능</span></li>
-            <li class="gx-slot"><span class="gx-t">19:30</span><span class="gx-cls"><span class="yo">요가</span></span></li>
-            <li class="gx-slot"><span class="gx-t">20:40</span><span class="gx-cls">신설 가능</span></li>
-          </ul>
-        </div>
-        </div>
 
-        <p class="table-note">2차 사전 모집 2026.12.07~12.27 · 정식 오픈 2027.01.02 · 요가 단독 등록과 헬스 병행 등록 모두 가능합니다.</p>
+        <p class="table-note">2차 사전 모집 2026.12.07~12.27 · 정식 오픈 2027.01.02 · 요가 단독 등록과 헬스 병행 등록 모두 가능합니다. 표기: 신설=신설 가능 타임(수요 조사 후 개설)</p>
       </div>
 
       <div class="faq-foot">
@@ -2280,28 +2219,6 @@
     </div>
   </div>
 
-
-  <button type="button" class="sg-top" id="sgTop" aria-label="맨 위로 이동">
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5l7 7-1.6 1.6L13 9.2V19h-2V9.2L6.6 13.6 5 12z"/></svg>
-  </button>
-
-  <script>
-    (function () {
-      var btn = document.getElementById("sgTop");
-      if (!btn) return;
-      var mq = window.matchMedia("(max-width:1024px)");
-      function update() {
-        if (mq.matches && window.scrollY > 320) { btn.classList.add("is-on"); }
-        else { btn.classList.remove("is-on"); }
-      }
-      btn.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      update();
-    })();
-  </script>
 
   <div class="sg-mobile-bar" aria-label="모바일 빠른 메뉴">
     <a href="https://m.booking.naver.com/booking/6/bizes/649268/items/6001379?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer" onclick="window.sgTrack && window.sgTrack('click_naver_booking',{branch_code:'yangcheon',source:'mobile_bar'})" style="background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M13.8 12.6L10.0 7H7v10h3.2v-5.6L14.0 17H17V7h-3.2v5.6z" fill="#fff"/></svg><span>네이버 예약</span></a>
