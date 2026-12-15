@@ -2659,7 +2659,7 @@
         SG_MEDIA_DEF.forEach(function (d) {
           var imgs = reviewMediaImages(r, d.k);
           if (!imgs.length) return;
-          btns.push('<button type="button" class="sg-mbtn" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')">' + d.l + ' <span style="color:#94a3b8;">' + imgs.length + '</span></button>');
+          // 인증샷은 카드 겉면에 사진으로 이미 보이므로, 카드 하단 버튼(📸 인증샷 N)은 두지 않습니다(2026-12-15).
           if (d.k === "photo") {
             // 인증샷은 올린 사진 전부를 카드 겉면에 나란히 보여 줍니다(2026-12-15).
             imgs.forEach(function (src) {
@@ -2667,9 +2667,11 @@
             });
             return;
           }
+          // 카드 하단 버튼은 인바디·식단·운동 일지만 — 인증샷·유튜브는 겉면 사진/썸네일로 이미 보입니다.
+          btns.push('<button type="button" class="sg-mbtn" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')">' + d.l + ' <span style="color:#94a3b8;">' + imgs.length + '</span></button>');
           thumbs.push('<img src="' + imgs[0] + '" alt="' + d.l + ' 사진" class="sg-thumb" loading="lazy" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')" />');
         });
-        // 유튜브 후기 영상: 카드 겉면에는 썸네일 + ▶ 오버레이만 두고, 누르면 팝업에서 바로 재생합니다(2026-12-15).
+        // 유튜브 후기 영상: 카드 겉면에는 썸네일 + ▶ 오버레이만 두고(하단 ▶ 유튜브 버튼 없음), 누르면 팝업에서 바로 재생합니다(2026-12-15).
         var ytId = sgYoutubeId(r.youtube_url);
         if (ytId) {
           shots.push('<button type="button" class="sg-vthumb" onclick="sgOpenMedia(\'' + r.id + '\',\'video\')" title="유튜브 영상 재생" aria-label="유튜브 영상 재생">' +
