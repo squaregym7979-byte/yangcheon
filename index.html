@@ -1071,6 +1071,11 @@
     .sg-tr-link b { color: #166534; font-weight: 900; }
     .sg-tr-link:hover { background: #D1FAE5; border-color: #86EFAC; color: #065F46; }
     .sg-tr-link:hover b { color: #065F46; }
+    /* 후기 카드 상단: 회원님 ↔ 담당 트레이너 ↗ 양끝 정렬 (2026-12-15) */
+    .sg-rcard-who { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #64748b; margin-bottom: 6px; }
+    .sg-who-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sg-rcard-who .sg-tr-link { margin-left: auto; flex: 0 0 auto; max-width: 60%; }
+    @media (max-width: 380px) { .sg-rcard-who .sg-tr-link { max-width: 58%; font-size: 11px; } }
     .sg-mbtn { padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer; }
     /* 2026-12-15: 카드 첫 화면에는 핵심 요약만 보이고 후기 원문은 '전체 후기 보기'로 펼칩니다 */
     .sg-rcard-sum { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; list-style: none; }
@@ -1142,11 +1147,18 @@
     box-shadow:0 2px 7px -3px rgba(146,64,14,.45);max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis;}
   @media (max-width:640px){ .tr-goal{font-size:11px;padding:4px 10px;} }
 
-  /* ② 후기 필터(모바일 선택 박스): 투명 배경 + 얇은 테두리, 라벨은 박스 위, 문구 잘림 없음 */
+  /* ② 후기 필터(PC·모바일 공통): 목적·기간·트레이너 커스텀 드롭다운 3개를 한 줄에 (2026-12-15 오후 변경)
+     — 라벨은 박스 위, PC 알약 버튼(.sg-pills)은 쓰지 않습니다. */
+  .sg-rev-filters{flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:6px;}
+  .sg-fgrp{flex:1 1 0;flex-direction:column;align-items:stretch;gap:3px;min-width:0;}
+  .sg-fgrp .sg-lb{font-size:9.5px;font-weight:800;letter-spacing:0;color:#64748B;line-height:1.2;}
+  .sg-pills{display:none !important;}
+  @media (min-width:1025px){
+    .sg-rev-filters{gap:10px;}
+    .sg-fgrp{flex:0 1 240px;}
+    .sg-fgrp .sg-lb{font-size:10.5px;color:#94A3B8;}
+  }
   @media (max-width:1024px){
-    .sg-rev-filters{align-items:flex-start;gap:6px;}
-    .sg-fgrp{flex-direction:column;align-items:stretch;gap:3px;min-width:0;}
-    .sg-fgrp .sg-lb{font-size:9.5px;font-weight:800;letter-spacing:0;color:#64748B;line-height:1.2;}
     .sg-sel{display:block;width:100%;min-width:0;max-width:100%;
       padding:7px 17px 7px 7px;border:1px solid #CBD5E1;border-radius:8px;
       background-color:transparent;background-image:none;
@@ -1171,6 +1183,19 @@
   .sg-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
   .sg-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;}
   .sg-thumb:hover{border-color:#0F172A;}
+  /* 인증샷(사진 전부) + 유튜브 썸네일: 카드 겉면에 나란히 (2026-12-15) */
+  .sg-shots{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-bottom:10px;}
+  .sg-shot{width:112px;height:112px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;
+    box-shadow:0 1px 3px rgba(15,23,42,.07);transition:border-color .15s ease,transform .15s ease;}
+  .sg-shot:hover{border-color:#0F172A;transform:translateY(-1px);}
+  .sg-vthumb{position:relative;display:block;flex:0 0 auto;width:112px;height:112px;padding:0;border:1px solid #e2e8f0;border-radius:10px;
+    overflow:hidden;background:#0F172A;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.07);}
+  .sg-vthumb img{display:block;width:100%;height:100%;object-fit:cover;}
+  .sg-vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(2,6,23,.12);}
+  .sg-vplay b{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;
+    background:rgba(15,23,42,.66);color:#fff;font-size:15px;line-height:1;padding-left:3px;box-shadow:0 2px 8px rgba(2,6,23,.45);}
+  .sg-vthumb:hover .sg-vplay b{background:rgba(15,23,42,.82);}
+  @media (max-width:480px){ .sg-shot,.sg-vthumb{width:96px;height:96px;} }
   /* ⑦ 유튜브 후기 영상: 카드 안에서 바로 재생 (가로 16:9 · 쇼츠는 세로 9:16) */
   .sg-yt{position:relative;width:100%;margin:2px 0 10px;border-radius:12px;overflow:hidden;background:#0F172A;border:1px solid #e2e8f0;}
   .sg-yt iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;}
@@ -1195,10 +1220,9 @@
      ② GX 외 모든 표: 모바일 화면 폭(360·390px) 안에 맞춤 — 가로 스크롤 없음
      ③ GX 시간표: 모바일은 요일별 세로 목록, PC는 기존 시간×요일 표 유지 */
 
-  /* ① 커스텀 드롭다운 (모바일 전용, PC는 기존 알약 버튼 사용) */
-  .sg-dd{display:none;}
+  /* ① 커스텀 드롭다운 (PC·모바일 공통 — 2026-12-15 오후부터 PC도 알약 대신 드롭다운 사용) */
+  .sg-dd{display:block;}
   .sg-dd-menu{display:none;}
-  @media (max-width:1024px){
     .sg-dd{display:block;position:relative;min-width:0;}
     .sg-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;min-width:0;
       padding:7px;border:1px solid #CBD5E1;border-radius:8px;background:transparent;
@@ -1220,7 +1244,11 @@
       white-space:nowrap;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
     .sg-dd-menu .sg-dd-opt:hover,.sg-dd-menu .sg-dd-opt:focus-visible{background:#F1F5F9;color:#0F172A;}
     .sg-dd-menu .sg-dd-opt[aria-selected="true"]{background:#0F172A;color:#FFFFFF;}
-    .sg-fgrp:last-child .sg-dd-menu{left:auto;right:0;}
+  .sg-fgrp:last-child .sg-dd-menu{left:auto;right:0;}
+  /* PC 폭: 드롭다운 버튼을 읽기 편한 크기로 */
+  @media (min-width:1025px){
+    .sg-dd-btn{padding:9px 11px;font-size:12.5px;}
+    .sg-dd-menu .sg-dd-opt{font-size:12px;padding:8px 10px;}
   }
   @media (max-width:360px){
     .sg-dd-btn{padding:6px;font-size:10px;}
@@ -2242,11 +2270,11 @@
 
       window.sgOpenMedia = function(rid, tab) {
         var r = allReviews.find(function(x){ return x.id === rid; });
-        if (!r || !r.media) return;
-        var m = r.media, tabs = [];
+        if (!r) return;
+        var m = r.media || {}, tabs = [];
         if (r.consent_inbody && m.inbody) tabs.push({ k: "inbody", l: "📊 인바디" });
         if (r.consent_diet && m.diet) tabs.push({ k: "diet", l: "🍽️ 식단" });
-        if (r.consent_photo && m.photo) tabs.push({ k: "photo", l: "📸 비포·애프터" });
+        if (r.consent_photo && m.photo) tabs.push({ k: "photo", l: "📸 인증샷" });
         if (r.consent_log && m.log) tabs.push({ k: "log", l: "📝 운동 일지" });
         if (sgYoutubeId(r.youtube_url)) tabs.push({ k: "video", l: "▶ 유튜브 영상" });
         if (!tabs.length) return;
@@ -2460,7 +2488,7 @@
       var SG_MEDIA_DEF = [
         { k: "inbody", l: "📊 인바디" },
         { k: "diet", l: "🍽️ 식단" },
-        { k: "photo", l: "📸 비포·애프터" },
+        { k: "photo", l: "📸 인증샷" },
         { k: "log", l: "📝 운동 일지" }
       ];
       // 유튜브 후기 영상: 주소에서 영상 ID만 뽑아 재생 iframe을 만듭니다(일반 watch·youtu.be·쇼츠·embed·live).
@@ -2499,21 +2527,35 @@
       }
       function reviewCardHtml(r) {
         var sum = reviewSummaryLines(r);
-        var thumbs = [], btns = [];
+        var shots = [], thumbs = [], btns = [];
         SG_MEDIA_DEF.forEach(function (d) {
           var imgs = reviewMediaImages(r, d.k);
           if (!imgs.length) return;
           btns.push('<button type="button" class="sg-mbtn" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')">' + d.l + ' <span style="color:#94a3b8;">' + imgs.length + '</span></button>');
+          if (d.k === "photo") {
+            // 인증샷은 올린 사진 전부를 카드 겉면에 나란히 보여 줍니다(2026-12-15).
+            imgs.forEach(function (src) {
+              shots.push('<img src="' + src + '" alt="📸 인증샷 사진" class="sg-shot" loading="lazy" onclick="sgOpenMedia(\'' + r.id + '\',\'photo\')" />');
+            });
+            return;
+          }
           thumbs.push('<img src="' + imgs[0] + '" alt="' + d.l + ' 사진" class="sg-thumb" loading="lazy" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')" />');
         });
+        // 유튜브 후기 영상: 카드 겉면에는 썸네일 + ▶ 오버레이만 두고, 누르면 팝업에서 바로 재생합니다(2026-12-15).
+        var ytId = sgYoutubeId(r.youtube_url);
+        if (ytId) {
+          shots.push('<button type="button" class="sg-vthumb" onclick="sgOpenMedia(\'' + r.id + '\',\'video\')" title="유튜브 영상 재생" aria-label="유튜브 영상 재생">' +
+            '<img src="https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg" alt="유튜브 영상 썸네일" loading="lazy" />' +
+            '<span class="sg-vplay" aria-hidden="true"><b>▶</b></span></button>');
+        }
         var hasReview = !!(r.review_text && String(r.review_text).trim());
         return '<article class="sg-rcard">' +
           '<div>' +
             '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + sgText(r.category) + '</span> <span class="sg-badge-amb">' + sgText(r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + sgEscape(sgDateKst(r.created_date)) + '</span></div>' +
-            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#64748b;margin-bottom:6px;gap:8px;"><span style="min-width:0;">' + sgText(r.member_label) + '</span><button type="button" class="sg-tr-link" title="담당 트레이너 명함 보기" onclick="sgOpenCard(\'' + r.trainer_id + '\')"><b>담당</b> ' + sgText(r.trainer_name) + ' ↗</button></div>' +
+            '<div class="sg-rcard-who"><span class="sg-who-name">' + sgText(r.member_label) + '</span><button type="button" class="sg-tr-link" title="담당 트레이너 명함 보기" onclick="sgOpenCard(\'' + r.trainer_id + '\')"><b>담당</b> ' + sgText(r.trainer_name) + ' ↗</button></div>' +
             '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgText(r.headline) + '</h3>' +
             (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgText(line) + '</span></li>'; }).join('') + '</ul>' : '') +
-            sgYoutubeEmbedHtml(r) +
+            (shots.length ? '<div class="sg-shots">' + shots.join('') + '</div>' : '') +
             (thumbs.length ? '<div class="sg-thumbs">' + thumbs.join('') + '</div>' : '') +
             (hasReview
               ? '<button type="button" class="sg-rev-toggle" aria-expanded="false" aria-controls="sg-rv-' + r.id + '" onclick="sgToggleReview(\'' + r.id + '\', this)">전체 후기 보기 ▾</button>' +
