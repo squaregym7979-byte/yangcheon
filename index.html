@@ -862,7 +862,7 @@
   }
   .btn-insta:hover{filter:brightness(1.06);}
   /* 공식 채널 바로가기: 모바일 2×2 / PC 1행 — 어두운 투명 배경 + 얇은 테두리 */
-  .brand-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:18px;}
+  .brand-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px;}
   .brand-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
     padding:12px 10px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.2;
@@ -877,7 +877,29 @@
   .brand-btn.naver .b-ic,.brand-btn.naver-outline .b-ic{color:#03C75A;}
   .brand-btn.insta .b-ic{color:#F472B6;}
   .brand-btn.maps .b-ic{color:#EA4335;overflow:visible;transform:scale(1.13);}
-  @media (max-width:1024px){ .brand-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;} }
+  /* 2026-12-16: 오시는 길 — 네이버지도 길찾기 · 카카오맵 · 구글지도 3개 버튼 */
+  .map-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px;}
+  .map-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;text-align:center;
+    padding:12px 10px;border-radius:11px;font-size:12.5px;font-weight:800;line-height:1.25;
+    text-decoration:none;color:#F8FAFC;background:rgba(15,23,42,.62);
+    border:1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:transform .15s,background .15s,border-color .15s;
+  }
+  .map-btn:hover{background:rgba(15,23,42,.86);border-color:rgba(255,255,255,.45);}
+  .map-btn:active{transform:translateY(1px);}
+  .map-btn .b-ic{flex:0 0 auto;width:15px;height:15px;}
+  .map-btn.navermap .b-ic{color:#03C75A;}
+  .map-btn.kakaomap .b-ic{color:#FEE500;}
+  .map-btn.gmap .b-ic{color:#EA4335;overflow:visible;transform:scale(1.13);}
+  .brand-btn.kakao .b-ic{color:#FEE500;}
+  @media (max-width:1024px){
+    .brand-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+    .map-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+    .map-btn{font-size:11.5px;padding:11px 6px;gap:5px;}
+  }
+  @media (max-width:360px){ .map-btn{font-size:10.5px;padding:10px 5px;gap:4px;} }
   @media (max-width:360px){ .brand-btn{font-size:11.5px;padding:11px 8px;gap:5px;} }
 
   /* ── 전문 트레이너 프로필 카드 & 원본 포스터 라이트박스 팝업 ── */
@@ -887,7 +909,11 @@
     box-shadow:var(--shadow);display:flex;flex-direction:column;
   }
   .tr-body{position:relative;padding:16px 16px 15px;display:flex;flex-direction:column;flex:1 1 auto;}
-  .tr-goal{position:static;align-self:flex-start;margin:0 0 8px;font-size:10px;font-weight:800;letter-spacing:.01em;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:999px;padding:3px 9px;line-height:1.3;white-space:nowrap;}
+  /* 2026-12-16: 목적 배지는 이름과 같은 줄 오른쪽에 두되, 이름이 길면(증산 제나 등) 배지가 다음 줄로
+     내려가 이름·↗ 화살표를 가리지 않게 flex-wrap 으로 처리합니다. */
+  .tr-head{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;}
+  .tr-head .tr-name{flex:1 1 auto;min-width:min(100%,190px);margin:0;}
+  .tr-goal{position:static;flex:0 0 auto;align-self:center;margin:0 0 0 auto;font-size:10px;font-weight:800;letter-spacing:.01em;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:999px;padding:3px 9px;line-height:1.3;white-space:nowrap;}
   .tr-name{margin:3px 0 0;font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);}
   /* 트레이너 이름 → 개인 명함(card.html) 링크 */
   .tr-name a.tr-name-link{display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none;cursor:pointer;border-bottom:1px solid transparent;}
@@ -895,9 +921,14 @@
   .tr-name .tr-name-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--gold);}
   .tr-sum{margin:8px 0 0;font-size:12.8px;color:#334155;line-height:1.6;}
   /* 2026-12-15 정영록 님 요청: 트레이너 카드 아카이브 후기 건수 배지 (0건은 표시하지 않음) */
-  .tr-rev{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin:8px 0 0;padding:3px 9px;
-    border-radius:999px;background:#ECFDF5;border:1px solid #BBF7D0;color:#047857;font-size:10.5px;
+  .tr-rev{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;margin:0;padding:2px 8px;
+    border-radius:999px;background:#ECFDF5;border:1px solid #BBF7D0;color:#047857;font-size:10px;
     font-weight:800;letter-spacing:.01em;line-height:1.35;white-space:nowrap;}
+  /* 2026-12-16: 아카이브 후기 칩은 초록 후기 박스 헤더 오른쪽(건수·원문 보기 옆)에 붙이고,
+     이름 아래 별도 줄을 차지하지 않습니다. */
+  .tr-blogs-hd .tr-rev,.tr-blogs-h .tr-rev,.tr-blog-h .tr-rev{margin-left:auto;}
+  /* 좁은 화면에서 후기 건수 칩이 제목·건수를 짓누르지 않도록 헤더는 줄바꿈을 허용합니다. */
+  .tr-blogs-hd,.tr-blogs-h,.tr-blog-h{flex-wrap:wrap;row-gap:4px;}
   /* ── 트레이너 카드: 네이버 블로그 후기·리뷰 근거 (2026-12-15 복원) ── */
   .tr-blog{margin:2px 0 12px;padding:10px 11px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0;}
   .tr-blog-h{display:flex;align-items:center;gap:5px;margin:0 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#166534;}
@@ -1101,19 +1132,23 @@
     .sg-rev-count { margin: 0 0 10px; font-size: 11.5px; font-weight: 700; color: #64748B; }
     .sg-modal { position: fixed; inset: 0; background: rgba(2,6,23,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
     .sg-modal.is-open { display: flex; }
-    .sg-modal-box { background: #fff; border-radius: 18px; max-width: 640px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
+    /* 2026-12-16: 내용이 한 화면에 들어갈 때는 오른쪽 세로 스크롤바가 생기지 않도록 박스는 overflow:hidden,
+       넘칠 때만 안쪽 #sg-mm-body 가 스크롤합니다. */
+    .sg-modal-box { background: #fff; border-radius: 18px; max-width: 640px; width: 100%; padding: 20px;
+      max-height: calc(100vh - 32px); display: flex; flex-direction: column; overflow: hidden; }
+    #sg-mm-body { min-height: 0; overflow-y: auto; overflow-x: hidden; }
     /* 2026-12-15 정영록 님 요청: 후기 사진은 1장씩 크게 보여 주고 좌우로 넘기는 가로 슬라이드(터치 스와이프 + ‹ › + 1 / N) */
     .sg-slider { position: relative; }
     .sg-track { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-radius: 12px; background: #F8FAFC; border: 1px solid #e2e8f0; transition: height .18s ease; }
     .sg-track::-webkit-scrollbar { display: none; }
     .sg-slide { flex: 0 0 100%; min-width: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
-    .sg-slide img { display: block; width: auto; height: auto; max-width: 100%; max-height: 56vh; object-fit: contain; border-radius: 8px; }
+    .sg-slide img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 250px); object-fit: contain; border-radius: 8px; }
     .sg-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.94); color: #0F172A; font-size: 18px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,.22); z-index: 2; }
     .sg-nav.sg-prev { left: 8px; }
     .sg-nav.sg-next { right: 8px; }
     .sg-nav:disabled { opacity: .3; cursor: default; box-shadow: none; }
     .sg-idx { margin-top: 8px; text-align: center; font-size: 12px; font-weight: 800; color: #475569; font-variant-numeric: tabular-nums; }
-    @media (max-width: 640px) { .sg-slide img { max-height: 48vh; } .sg-nav { width: 32px; height: 32px; font-size: 16px; } }
+    @media (max-width: 640px) { .sg-slide img { max-height: 56vh; } .sg-nav { width: 32px; height: 32px; font-size: 16px; } }
     .sg-mobile-bar { display: none; }
     @media (max-width: 1024px) {
       body { padding-bottom: 64px; }
@@ -1196,9 +1231,7 @@
   .sg-rcard-sum li{display:flex;gap:6px;font-size:12.5px;color:#334155;line-height:1.62;}
   .sg-rcard-sum li + li{margin-top:4px;}
   .sg-rcard-sum li::before{content:"•";color:#D97706;font-weight:900;flex:0 0 auto;}
-  .sg-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-  .sg-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;}
-  .sg-thumb:hover{border-color:#0F172A;}
+  /* 2026-12-16: 인바디·식단·운동 일지 56px 미리보기(.sg-thumbs/.sg-thumb)는 카드 겉면에서 제거 — 팝업에서만 봅니다. */
   /* 인증샷(사진 전부) + 유튜브 썸네일: 원본 비율 그대로, 높이 112px 고정·폭 자동 (2026-12-15 오후 기준)
      — 늘리거나 자르지 않습니다(object-fit:contain). 세로 긴 사진은 좁게, 가로 긴 사진은 넓게 들어갑니다. */
   .sg-shots{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-bottom:10px;}
@@ -1336,7 +1369,7 @@
 
   <div class="side-cta">
     <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/649268" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 예약 · 상담</span></a>
-    <a class="btn btn-insta" href="https://www.instagram.com/squaregym_yangcheon" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg><span>인스타그램</span></a>
+    <a class="btn btn-kakao" href="https://pf.kakao.com/_CcFub" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.477 3 2 6.518 2 10.857c0 2.79 1.858 5.24 4.66 6.627-.154.557-.99 3.585-1.028 3.748 0 0-.02.172.091.238.112.067.243.015.243.015.32-.045 3.708-2.426 4.294-2.838.562.081 1.144.124 1.74.124 5.523 0 10-3.518 10-7.914C22 6.518 17.523 3 12 3z"/></svg><span>카카오톡 문의</span></a>
     <a class="btn btn-ghost" href="tel:0263470251"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.59a1 1 0 0 1-.25 1.01l-2.2 2.19z"/></svg><span>02-6347-0251</span></a>
   </div>
 
@@ -1523,8 +1556,7 @@
       <div class="tr-grid">
         <article class="tr-card" id="tr-kai">
           <div class="tr-body">
-            <span class="tr-goal">다이어트 · 식단</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc3k7n19" aria-label="케이 트레이너 (케이쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_kai')">케이 트레이너 (케이쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="tr-head"><h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc3k7n19" aria-label="케이 트레이너 (케이쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_kai')">케이 트레이너 (케이쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3><span class="tr-goal">다이어트 · 식단</span></div>
             <p class="tr-sum">생활 패턴에 맞춘 식단과 디테일한 자세 지도</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1550,8 +1582,7 @@
         </article>
         <article class="tr-card" id="tr-sunny">
           <div class="tr-body">
-            <span class="tr-goal">필라테스 · 여성</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc8s4m28" aria-label="써니 트레이너 (써니쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_sunny')">써니 트레이너 (써니쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="tr-head"><h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc8s4m28" aria-label="써니 트레이너 (써니쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_sunny')">써니 트레이너 (써니쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3><span class="tr-goal">필라테스 · 여성</span></div>
             <p class="tr-sum">필라테스와 웨이트 트레이닝으로 더 건강하고, 더 아름답게</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그<em>최신 1건</em></p>
@@ -1567,8 +1598,7 @@
         </article>
         <article class="tr-card" id="tr-shint">
           <div class="tr-body">
-            <span class="tr-goal">근력 · 바디프로필</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc2t9r65" aria-label="신트 트레이너 (신트쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_shint')">신트 트레이너 (신트쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="tr-head"><h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc2t9r65" aria-label="신트 트레이너 (신트쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_shint')">신트 트레이너 (신트쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3><span class="tr-goal">근력 · 바디프로필</span></div>
             <p class="tr-sum">대회로 검증된 피지크 — 체형과 근력의 기본부터 차근차근</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1594,8 +1624,7 @@
         </article>
         <article class="tr-card" id="tr-jina">
           <div class="tr-body">
-            <span class="tr-goal">필라테스 · 여성</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc6j1p83" aria-label="지나 트레이너 (지나쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_jina')">지나 트레이너 (지나쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="tr-head"><h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc6j1p83" aria-label="지나 트레이너 (지나쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_jina')">지나 트레이너 (지나쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3><span class="tr-goal">필라테스 · 여성</span></div>
             <p class="tr-sum">더 건강하고, 더 아름다운 몸과 마음을 위해</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그<em>최신 1건</em></p>
@@ -1611,8 +1640,7 @@
         </article>
         <article class="tr-card" id="tr-yohan">
           <div class="tr-body">
-            <span class="tr-goal">다이어트 · 식단</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc5y7w41" aria-label="요한 트레이너 (요한쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yohan')">요한 트레이너 (요한쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="tr-head"><h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc5y7w41" aria-label="요한 트레이너 (요한쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yohan')">요한 트레이너 (요한쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3><span class="tr-goal">다이어트 · 식단</span></div>
             <p class="tr-sum">기본기 중심의 근력과 다이어트, TRX까지</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1638,8 +1666,7 @@
         </article>
         <article class="tr-card" id="tr-ung">
           <div class="tr-body">
-            <span class="tr-goal">재활 · 통증</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc9u3b54" aria-label="웅 트레이너 (웅쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_ung')">웅 트레이너 (웅쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="tr-head"><h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc9u3b54" aria-label="웅 트레이너 (웅쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_ung')">웅 트레이너 (웅쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3><span class="tr-goal">재활 · 통증</span></div>
             <p class="tr-sum">재활 교육을 이수한 트레이너의 안전한 지도</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -1666,8 +1693,7 @@
         </article>
         <article class="tr-card" id="tr-yoon">
           <div class="tr-body">
-            <span class="tr-goal">재활 · 통증</span>
-            <h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc4n8k72" aria-label="윤 트레이너 (윤쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yoon')">윤 트레이너 (윤쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3>
+            <div class="tr-head"><h3 class="tr-name"><a class="tr-name-link" href="../card.html?slug=yc4n8k72" aria-label="윤 트레이너 (윤쌤) 개인 명함 열기" onclick="if(window.sgTC)sgTC('yc_yoon')">윤 트레이너 (윤쌤)<span class="tr-name-go" aria-hidden="true">&#8599;</span></a></h3><span class="tr-goal">재활 · 통증</span></div>
             <p class="tr-sum">복싱 선수 출신 — 체력과 통증 조절을 함께 잡는 수업</p>
             <div class="tr-blog">
               <p class="tr-blog-h"><span class="n">N</span>네이버 블로그 회원 후기<em>최신 3건</em></p>
@@ -2073,11 +2099,16 @@
 
       </div>
 
-      <div class="brand-links" role="navigation" aria-label="스퀘어짐 양천향교점 공식 채널 바로가기">
+      <div class="map-links" role="navigation" aria-label="스퀘어짐 양천향교점 지도 길찾기">
+        <a class="map-btn navermap" href="https://map.naver.com/p/directions/-/126.8411801,37.5666298,%EC%8A%A4%ED%80%98%EC%96%B4%EC%A7%90%20%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%EC%A0%90,,/place/1654057593" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버지도 길찾기</span></a>
+        <a class="map-btn kakaomap" href="https://map.kakao.com/link/to/%EC%8A%A4%ED%80%98%EC%96%B4%EC%A7%90%20%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%EC%A0%90,37.5666298,126.8411801" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.477 3 2 6.518 2 10.857c0 2.79 1.858 5.24 4.66 6.627-.154.557-.99 3.585-1.028 3.748 0 0-.02.172.091.238.112.067.243.015.243.015.32-.045 3.708-2.426 4.294-2.838.562.081 1.144.124 1.74.124 5.523 0 10-3.518 10-7.914C22 6.518 17.523 3 12 3z"/></svg><span>카카오맵</span></a>
+        <a class="map-btn gmap" href="https://maps.google.com/?cid=13270724963887140454" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 92.3 132.3" aria-hidden="true" focusable="false"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg><span>구글지도</span></a>
+      </div>
+
+      <div class="brand-links" role="navigation" aria-label="스퀘어짐 양천향교점 공식 채널 바로가기 (네이버 플레이스 · 네이버 블로그 · 인스타그램)">
         <a class="brand-btn naver" href="https://m.place.naver.com/place/1654057593/home" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 플레이스</span></a>
         <a class="brand-btn naver-outline" href="https://blog.naver.com/squaregym55" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 공식 블로그</span></a>
         <a class="brand-btn insta" href="https://www.instagram.com/squaregym_yangcheon" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg><span>인스타그램</span></a>
-        <a class="brand-btn maps" href="https://maps.google.com/?cid=13270724963887140454" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 92.3 132.3" aria-hidden="true" focusable="false"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg><span>구글 지도</span></a>
       </div>
     </section>
 
@@ -2618,8 +2649,11 @@
             if (!badge) {
               badge = document.createElement("span");
               badge.className = "tr-rev";
-              var host = card.querySelector(".tr-sum") || card.querySelector(".tr-name");
-              if (host && host.parentNode) host.parentNode.insertBefore(badge, host.nextSibling);
+              // 2026-12-16: 아카이브 후기 칩은 이름 아래 별도 줄을 차지하지 않고, 초록 후기 박스
+              //   헤더 오른쪽(건수·원문 보기 옆)에 붙입니다. 후기 박스가 없는 카드만 카드 하단으로.
+              var host = card.querySelector(".tr-blogs-hd") || card.querySelector(".tr-blogs-h")
+                || card.querySelector(".tr-blog-h");
+              if (host) host.appendChild(badge);
               else (card.querySelector(".tr-body") || card).appendChild(badge);
             }
             badge.textContent = "아카이브 후기 " + n + "건";
@@ -2758,7 +2792,7 @@
       }
       function reviewCardHtml(r) {
         var sum = reviewSummaryLines(r);
-        var shots = [], thumbs = [], btns = [];
+        var shots = [], btns = [];
         SG_MEDIA_DEF.forEach(function (d) {
           var imgs = reviewMediaImages(r, d.k);
           if (!imgs.length) return;
@@ -2771,8 +2805,9 @@
             return;
           }
           // 카드 하단 버튼은 인바디·식단·운동 일지만 — 인증샷·유튜브는 겉면 사진/썸네일로 이미 보입니다.
+          // 2026-12-16: 인바디·식단·운동 일지 사진은 카드 겉면 미리보기(56px)로 넣지 않고,
+          //   아래 버튼을 눌렀을 때 열리는 팝업에서만 보여 줍니다(겉면은 인증샷·유튜브 썸네일만).
           btns.push('<button type="button" class="sg-mbtn" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')">' + d.l + ' <span style="color:#94a3b8;">' + imgs.length + '</span></button>');
-          thumbs.push('<img src="' + imgs[0] + '" alt="' + d.l + ' 사진" class="sg-thumb" loading="lazy" onclick="sgOpenMedia(\'' + r.id + '\',\'' + d.k + '\')" />');
         });
         // 유튜브 후기 영상: 카드 겉면에는 썸네일 + ▶ 오버레이만 두고(하단 ▶ 유튜브 버튼 없음), 누르면 팝업에서 바로 재생합니다(2026-12-15).
         var ytId = sgYoutubeId(r.youtube_url);
@@ -2789,7 +2824,6 @@
             '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgText(r.headline) + '</h3>' +
             (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgText(line) + '</span></li>'; }).join('') + '</ul>' : '') +
             (shots.length ? '<div class="sg-shots">' + shots.join('') + '</div>' : '') +
-            (thumbs.length ? '<div class="sg-thumbs">' + thumbs.join('') + '</div>' : '') +
             (hasReview
               ? '<button type="button" class="sg-rev-toggle" aria-expanded="false" aria-controls="sg-rv-' + r.id + '" onclick="sgToggleReview(\'' + r.id + '\', this)">전체 후기 보기 ▾</button>' +
                 '<div class="sg-review-body" id="sg-rv-' + r.id + '">' + sgText(r.review_text) + '</div>'
