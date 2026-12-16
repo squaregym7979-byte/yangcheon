@@ -1749,11 +1749,14 @@
               <button type="button" class="sg-dd-opt" role="option" data-val="다이어트" data-label="다이어트" aria-selected="false" tabindex="-1">다이어트</button>
               <button type="button" class="sg-dd-opt" role="option" data-val="바디 밸런스(체형 교정)" data-label="바디 밸런스(체형 교정)" aria-selected="false" tabindex="-1">체형 교정</button>
               <button type="button" class="sg-dd-opt" role="option" data-val="통증·재활 케어" data-label="통증·재활 케어" aria-selected="false" tabindex="-1">통증·재활</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="근력 증가·벌크업" data-label="근력 증가·벌크업" aria-selected="false" tabindex="-1">근력·벌크업</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="바디프로필" data-label="바디프로필" aria-selected="false" tabindex="-1">바디프로필</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="기초 체력·건강 관리" data-label="기초 체력·건강 관리" aria-selected="false" tabindex="-1">기초 체력·건강</button>
             </div>
           </div>
         </div>
         <div class="sg-fgrp">
-          <span class="sg-lb">기간</span>
+          <span class="sg-lb">회원 구분</span>
           <div class="sg-pills" data-for="type"></div>
                     <div class="sg-dd" data-for="type">
             <button type="button" class="sg-dd-btn" id="sg-type-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sg-type-menu" aria-label="후기 기간 필터">
@@ -1761,8 +1764,8 @@
             </button>
             <div class="sg-dd-menu" id="sg-type-menu" data-for="type" role="listbox" aria-label="후기 기간 필터">
               <button type="button" class="sg-dd-opt" role="option" data-val="전체" data-label="전체 기간" aria-selected="true" tabindex="-1">전체</button>
-              <button type="button" class="sg-dd-opt" role="option" data-val="스타터 PT (1~2개월)" data-label="스타터 PT (1~2개월)" aria-selected="false" tabindex="-1">1~2개월</button>
-              <button type="button" class="sg-dd-opt" role="option" data-val="6개월 이상 장기 PT" data-label="6개월 이상 장기 PT" aria-selected="false" tabindex="-1">6개월 이상</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="스타터" data-label="스타터" aria-selected="false" tabindex="-1">스타터</button>
+              <button type="button" class="sg-dd-opt" role="option" data-val="6개월 이상 장기" data-label="6개월 이상 장기" aria-selected="false" tabindex="-1">6개월 이상 장기</button>
             </div>
           </div>
         </div>
@@ -2343,7 +2346,7 @@
         var cur = tabs.some(function(t){ return t.k === tab; }) ? tab : tabs[0].k;
         var d = m[cur] || {};
         if (window.sgTrack) window.sgTrack("view_review_media", { branch_code: BRANCH, media_type: cur });
-        document.getElementById("sg-mm-sub").textContent = sgSpaceBranch(r.trainer_name || "") + " · " + sgSpaceBranch(r.progress_label || r.category);
+        document.getElementById("sg-mm-sub").textContent = sgSpaceBranch(r.trainer_name || "") + " · " + sgMemberType(r);
         document.getElementById("sg-mm-title").textContent = sgSpaceBranch(r.member_label) + " 인증 자료";
         var h = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' + tabs.map(function(t){
           return '<button type="button" onclick="sgOpenMedia(\'' + rid + '\',\'' + t.k + '\')" class="sg-fbtn ' + (t.k === cur ? 'is-on' : '') + '">' + t.l + '</button>';
@@ -2777,6 +2780,28 @@
           sgText((r.member_label || "회원") + " 후기 영상") + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
           '</div>';
       }
+      /* 2026-12-16 정영록(@jungyeonglog3) 님 요청 — 후기 카드 배지 정리
+         · 주황 배지는 주차·기간(progress_label)과 진행 상태(status)를 표시하지 않고
+           회원 구분 `스타터` / `6개월 이상 장기` 두 가지 중 하나만 표시합니다.
+         · 시트(Code.gs) 값은 그대로 쓰므로 예전 표기(`스타터 PT (1~2개월)`·`6개월 이상 장기 PT`·빈 값)도 정규화합니다. */
+      function sgMemberType(r) {
+        var s = String((r && r.member_type) || "").replace(/\s+/g, "");
+        if (/6개월|장기/.test(s)) return "6개월 이상 장기";
+        return "스타터";   // 스타터 PT(1~2개월)·단기·빈 값은 Code.gs 기본값과 같이 `스타터`
+      }
+      /* 목적 분류 6종 — 예전 시트 값(체형교정·근력증가·재활 등)도 새 6종으로 정규화해 표시·필터합니다. */
+      var SG_CATEGORIES = ["다이어트", "바디 밸런스(체형 교정)", "통증·재활 케어", "근력 증가·벌크업", "바디프로필", "기초 체력·건강 관리"];
+      function sgCategory(r) {
+        var s = String((r && r.category) || "").replace(/\s+/g, "");
+        if (!s) return "";
+        if (/통증|재활|케어/.test(s)) return "통증·재활 케어";
+        if (/근력|벌크|근육/.test(s)) return "근력 증가·벌크업";
+        if (/프로필/.test(s)) return "바디프로필";
+        if (/체형|밸런스|교정|자세/.test(s)) return "바디 밸런스(체형 교정)";
+        if (/기초|체력|건강/.test(s)) return "기초 체력·건강 관리";
+        if (/다이어트|감량|식단/.test(s)) return "다이어트";
+        return "";
+      }
       // 핵심 요약 2~3줄 — 새 후기는 summary, 예전 후기는 q1~q3를 사용합니다.
       function reviewSummaryLines(r) {
         var raw = (r.summary && r.summary.length) ? r.summary : [r.q1, r.q2, r.q3];
@@ -2850,7 +2875,7 @@
         var hasReview = !!(r.review_text && String(r.review_text).trim());
         return '<article class="sg-rcard">' +
           '<div>' +
-            '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + sgText(r.category) + '</span> <span class="sg-badge-amb">' + sgText(r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + sgEscape(sgDateKst(r.created_date)) + '</span></div>' +
+            '<div class="sg-rcard-top"><div>' + (sgCategory(r) ? '<span class="sg-badge-dark">' + sgText(sgCategory(r)) + '</span> ' : '') + '<span class="sg-badge-amb">' + sgText(sgMemberType(r)) + '</span></div><span style="color:#94a3b8;">' + sgEscape(sgDateKst(r.created_date)) + '</span></div>' +
             '<div class="sg-rcard-who"><span class="sg-who-name">' + sgText(r.member_label) + '</span><button type="button" class="sg-tr-link" title="담당 트레이너 명함 보기" onclick="sgOpenCard(\'' + r.trainer_id + '\')"><b>담당</b> ' + sgText(sgTrainerDisp(r).label || r.trainer_name) + ' ↗</button></div>' +
             '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + sgText(r.headline) + '</h3>' +
             (sum.length ? '<ul class="sg-rcard-sum">' + sum.map(function (line) { return '<li><span>' + sgText(line) + '</span></li>'; }).join('') + '</ul>' : '') +
@@ -2869,8 +2894,8 @@
 
       function renderReviews() {
         var list = allReviews.filter(function(r){
-          if (fCat !== "전체" && r.category !== fCat) return false;
-          if (fType !== "전체" && r.member_type !== fType) return false;
+          if (fCat !== "전체" && sgCategory(r) !== fCat) return false;
+          if (fType !== "전체" && sgMemberType(r) !== fType) return false;
           if (fTr !== "all" && r.trainer_id !== fTr) return false;
           return true;
         });
