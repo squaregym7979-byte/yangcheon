@@ -1156,6 +1156,11 @@
     .sg-track::-webkit-scrollbar { display: none; }
     .sg-slide { flex: 0 0 100%; min-width: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
     .sg-slide img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 250px); object-fit: contain; border-radius: 8px; }
+    /* 2026-12-17 정영록 님 요청: PC(641px 이상)에서는 인바디·인증샷을 2장씩 나란히(2열) 비교합니다.
+       · 모바일은 기존처럼 1장씩 넘겨 보고, 3장 이상이면 2장 단위 페이지로 넘깁니다. */
+    .sg-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; align-items: center; justify-items: center; }
+    .sg-pair img { min-width: 0; }
+    .sg-modal-box.sg-modal-wide { max-width: 1040px; }   /* 2장 나란히 볼 때만 넓게 */
     .sg-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 999px; border: 1px solid #cbd5e1; background: rgba(255,255,255,.94); color: #0F172A; font-size: 18px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,.22); z-index: 2; }
     .sg-nav.sg-prev { left: 8px; }
     .sg-nav.sg-next { right: 8px; }
@@ -2330,6 +2335,7 @@
       var fCat = "전체", fType = "전체", fTr = "all";
       var REVIEW_PAGE_SIZE = 6;   // 처음에 보이는 후기 수(최신순). 더보기로 6건씩 추가 표시
       var shownReviews = REVIEW_PAGE_SIZE;
+      var sgModalRid = "", sgModalTab = "";   // 팝업 다시 그리기(PC↔모바일 폭 변경)용 현재 후기·탭
 
       window.sgCloseModal = function() {
         document.getElementById("sg-media-modal").classList.remove("is-open");
@@ -2357,6 +2363,9 @@
         if (sgYoutubeId(r.youtube_url)) tabs.push({ k: "video", l: "▶ 유튜브 영상" });
         if (!tabs.length) return;
         var cur = tabs.some(function(t){ return t.k === tab; }) ? tab : tabs[0].k;
+        sgModalRid = rid; sgModalTab = cur;
+        var sgBox = document.querySelector(".sg-modal-box");
+        if (sgBox) { sgBox.classList.remove("sg-modal-wide"); }   // 2장 비교일 때만 팝업을 넓힙니다
         var d = m[cur] || {};
         if (window.sgTrack) window.sgTrack("view_review_media", { branch_code: BRANCH, media_type: cur });
         document.getElementById("sg-mm-sub").textContent = sgSpaceBranch(r.trainer_name || "") + " · " + sgMemberType(r);
@@ -2370,18 +2379,38 @@
         // 2026-12-15 정영록 님 요청: 사진은 한 번에 1장씩 크게 보여 주고 좌우로 넘기는 가로 슬라이드(터치 스와이프 + ‹ › + 1 / N)로 표시합니다.
         //   · 사진 아래 안내 캡션(시트 note 값)은 표시하지 않습니다.
         if (imgs.length) {
+          // 2026-12-17 정영록 님 요청: 인바디·인증샷은 PC에서 2장씩 나란히 비교합니다.
+          //   · 1장이면 1장만, 3장 이상이면 2장 단위 페이지로 넘기고 마지막 한 장은 단독으로 보여 줍니다.
+          //   · 모바일(640px 이하)은 기존처럼 1장씩 슬라이드입니다.
+          var twoUp = (cur === "inbody" || cur === "photo")
+            && !!(window.matchMedia && window.matchMedia("(min-width: 641px)").matches);
+          var pages = [];
+          if (twoUp) {
+            for (var pi = 0; pi < imgs.length; pi += 2) { pages.push(imgs.slice(pi, pi + 2)); }
+          } else {
+            pages = imgs.map(function (src) { return [src]; });
+          }
+          if (twoUp && imgs.length > 1 && sgBox) { sgBox.classList.add("sg-modal-wide"); }
+          var imgNo = 0;
+          var imgTag = function (src) {
+            imgNo += 1;
+            return '<img src="' + src + '" loading="lazy" alt="회원 인증 자료 사진 ' + imgNo + '" />';
+          };
           h += '<div class="sg-slider">'
-            + '<div class="sg-track" id="sg-mm-track">'
-            + imgs.map(function (src, i) {
-                return '<div class="sg-slide"><img src="' + src + '" loading="lazy" alt="회원 인증 자료 사진 ' + (i + 1) + '" /></div>';
+            + '<div class="sg-track" id="sg-mm-track" data-two-up="' + (twoUp ? "1" : "0") + '" data-total="' + imgs.length + '">'
+            + pages.map(function (page) {
+                if (page.length > 1) {
+                  return '<div class="sg-slide is-pair"><div class="sg-pair">' + page.map(imgTag).join('') + '</div></div>';
+                }
+                return '<div class="sg-slide">' + imgTag(page[0]) + '</div>';
               }).join('')
             + '</div>'
-            + (imgs.length > 1
+            + (pages.length > 1
               ? '<button type="button" class="sg-nav sg-prev" aria-label="이전 사진" onclick="sgSlideBy(-1)">&#8249;</button>'
                 + '<button type="button" class="sg-nav sg-next" aria-label="다음 사진" onclick="sgSlideBy(1)">&#8250;</button>'
               : '')
             + '</div>'
-            + '<div class="sg-idx" id="sg-mm-idx" aria-live="polite">1 / ' + imgs.length + '</div>';
+            + '<div class="sg-idx" id="sg-mm-idx" aria-live="polite">' + sgSlideIndexText(0, imgs.length, twoUp) + '</div>';
         }
         document.getElementById("sg-mm-body").innerHTML = h;
         document.getElementById("sg-media-modal").classList.add("is-open");
@@ -2399,12 +2428,20 @@
         var i = Math.round(tr.scrollLeft / w);
         return Math.max(0, Math.min(i, tr.children.length - 1));
       }
+      // 페이지 번호 표시: PC 2장 보기에서는 "1–2 / 5", 모바일은 "1 / 5"
+      function sgSlideIndexText(page, total, twoUp) {
+        if (!twoUp) { return (page + 1) + " / " + total; }
+        var start = page * 2 + 1, end = Math.min(page * 2 + 2, total);
+        return (start === end ? String(start) : start + "–" + end) + " / " + total;
+      }
       function sgSlideSync() {
         var tr = sgSlideTrack();
         if (!tr || !tr.children.length) { return; }
         var i = sgSlideCur(), n = tr.children.length;
+        var total = parseInt(tr.getAttribute("data-total") || "0", 10) || n;
+        var twoUp = tr.getAttribute("data-two-up") === "1";
         var idx = document.getElementById("sg-mm-idx");
-        if (idx) { idx.textContent = (i + 1) + " / " + n; }
+        if (idx) { idx.textContent = sgSlideIndexText(i, total, twoUp); }
         var prev = document.querySelector("#sg-mm-body .sg-prev");
         var next = document.querySelector("#sg-mm-body .sg-next");
         if (prev) { prev.disabled = (i <= 0); }
@@ -2416,8 +2453,9 @@
         var tr = sgSlideTrack();
         if (!tr || !tr.children.length) { return; }
         var slide = tr.children[sgSlideCur()];
-        var img = slide ? slide.querySelector("img") : null;
-        var h = (img && img.complete && img.naturalHeight) ? img.getBoundingClientRect().height : 0;
+        // 2장 보기에서는 두 장을 묶은 .sg-pair 높이를 기준으로 트랙 높이를 맞춥니다.
+        var box = slide ? (slide.querySelector(".sg-pair") || slide.querySelector("img")) : null;
+        var h = box ? box.getBoundingClientRect().height : 0;
         tr.style.height = Math.round((h > 0 ? h : 160) + 16) + "px";
       }
       function sgSlideTo(i) {
@@ -2440,7 +2478,10 @@
           if (!img.complete) { img.addEventListener("load", sgSlideFit); }
         });
         var idx = document.getElementById("sg-mm-idx");
-        if (idx) { idx.textContent = "1 / " + (tr.children.length || 1); }
+        if (idx) {
+          var total = parseInt(tr.getAttribute("data-total") || "0", 10) || (tr.children.length || 1);
+          idx.textContent = sgSlideIndexText(0, total, tr.getAttribute("data-two-up") === "1");
+        }
         sgSlideSync();
       }
       // 팝업이 열려 있을 때 키보드 좌우 화살표로도 사진을 넘깁니다.
@@ -2450,9 +2491,20 @@
         if (e.key === "ArrowLeft") { e.preventDefault(); sgSlideTo(sgSlideCur() - 1); }
         else if (e.key === "ArrowRight") { e.preventDefault(); sgSlideTo(sgSlideCur() + 1); }
       });
+      // 창 폭이 PC↔모바일 경계(641px)를 넘으면 2장 보기/1장 보기를 다시 그립니다.
+      var sgWideQuery = window.matchMedia ? window.matchMedia("(min-width: 641px)") : null;
       window.addEventListener("resize", function () {
         var modal = document.getElementById("sg-media-modal");
-        if (modal && modal.classList.contains("is-open")) { sgSlideFit(); }
+        if (!modal || !modal.classList.contains("is-open")) { return; }
+        var tr = sgSlideTrack();
+        if (!tr) { return; }
+        var nowTwo = !!(sgWideQuery && sgWideQuery.matches);
+        if (sgModalRid && (tr.getAttribute("data-two-up") === "1") !== nowTwo
+            && (sgModalTab === "inbody" || sgModalTab === "photo")) {
+          sgOpenMedia(sgModalRid, sgModalTab);
+        } else {
+          sgSlideFit();
+        }
       });
 
       // 필터 상태는 아래 select 3개의 현재 값에서 읽습니다. (값은 기존 필터 버튼과 동일)
