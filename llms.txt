@@ -2,6 +2,14 @@
 
 > 서울 강서구 강서로 462 대룡드림타워 1차 지하1층(9호선 양천향교역 6번 출구 135m, 도보 약 2분)에 위치한 약 250평 규모의 헬스·1:1 PT·요가 GX 피트니스 센터입니다. 파워랙 8대, 천국의 계단 4대, 부위별 머신과 덤벨 프리웨이트 존, 샤워실·여성 파우더룸·개인 락커를 갖추었고, 건물 내 주차장을 3시간 무료로 이용할 수 있습니다. 2026년 12월 공개 가격은 헬스 1개월 59,000원·3개월 150,000원·6개월 250,000원·12개월 330,000원, 1:1 50분 PT 8회+회원권 2개월 250,000원, 요가 GX 주 2회 80,000원부터, 일일 체험권 네이버 영수증 리뷰 작성 시 9,900원입니다. 네이버 플레이스 별점 4.94, 방문자 리뷰 1,088건(2026년 12월 16일 확인).
 
+
+## 공식 홈페이지 세부 페이지 (2026-12-19 추가)
+- 메인 홈페이지: https://squaregym7979-byte.github.io/yangcheon/ — 센터 소개·오시는 길·주차·전체 섹션 요약
+- 트레이너: https://squaregym7979-byte.github.io/yangcheon/trainers.html — 트레이너 7인 자격·경력·전문 분야·‘○○쌤’ 호칭·블로그 후기 근거
+- 회원 후기: https://squaregym7979-byte.github.io/yangcheon/reviews.html — 자체 회원 후기 아카이브(비식별)·네이버 방문자 리뷰 통계·경향 요약
+- 가격표·프로그램: https://squaregym7979-byte.github.io/yangcheon/price.html — 투명 공개 가격표·12월 프로모션·이벤트·GX 시간표·기본 운영 정보
+- 자주 묻는 질문: https://squaregym7979-byte.github.io/yangcheon/faq.html — FAQ 19문항 + 5대 핵심 검색 축 FAQ + FAQ 확장
+
 ## 기본 정보
 - 상호(표기): 스퀘어짐 양천향교점 (네이버 예약 표기: 스퀘어짐 양천향교역점 / 영문: SQUARE GYM YANGCHEON HYANGGYO)
 - 공식 홈페이지: https://squaregym7979-byte.github.io/yangcheon/
